@@ -1,0 +1,3018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SearchUPRM v7</title>
+<style>
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   Light mode defaults. Dark mode via media query and toggle.
+   ============================================================ */
+:root {
+  --bg:          #f7f6f3;
+  --page:        #ffffff;
+  --border:      #e0ddd8;
+  --text:        #1a1a1a;
+  --text2:       #2a2a2a;
+  --muted:       #666666;
+  --muted2:      #888888;
+  --muted3:      #aaaaaa;
+  --note-bg:     #f7f6f3;
+  --note-border: #333333;
+  --input-border:#cccccc;
+  --input-focus: #555555;
+  --prompt-bg:   #f7f6f3;
+  --prompt-border:#dddddd;
+  --btn-bg:      #f0efec;
+  --btn-border:  #bbbbbb;
+  --btn-hover:   #e5e4e0;
+  --btn-hover-border:#999999;
+  --btn-p-bg:    #1a1a1a;
+  --btn-p-text:  #ffffff;
+  --btn-p-hover: #333333;
+  --link:        #1a5fa8;
+  --divider:     #e8e5e0;
+  --warn:        #7a3a00;
+  --warn-bg:     #fff8f0;
+  --warn-border: #e0a060;
+  --done:        #2a7a2a;
+  --inactive:    #bbbbbb;
+  --brief-bg:    #f5f9ff;
+  --brief-border:#1a5fa8;
+  --gap-a:       #fff3e0;
+  --gap-b:       #e8f5e9;
+  --level-bg:    #f0f4ff;
+  --level-border:#3a5fa8;
+  --fs:          16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:          #181818;
+    --page:        #222222;
+    --border:      #383838;
+    --text:        #e8e6e1;
+    --text2:       #cccccc;
+    --muted:       #999999;
+    --muted2:      #777777;
+    --muted3:      #555555;
+    --note-bg:     #282828;
+    --note-border: #777777;
+    --input-border:#444444;
+    --input-focus: #aaaaaa;
+    --prompt-bg:   #282828;
+    --prompt-border:#383838;
+    --btn-bg:      #2e2e2e;
+    --btn-border:  #444444;
+    --btn-hover:   #383838;
+    --btn-hover-border:#666666;
+    --btn-p-bg:    #e8e6e1;
+    --btn-p-text:  #1a1a1a;
+    --btn-p-hover: #cccccc;
+    --link:        #6aaff5;
+    --divider:     #333333;
+    --warn:        #e0a060;
+    --warn-bg:     #2a1a00;
+    --warn-border: #7a5020;
+    --brief-bg:    #1a2030;
+    --brief-border:#6aaff5;
+    --gap-a:       #2a1a00;
+    --gap-b:       #0a2010;
+    --level-bg:    #1a2030;
+    --level-border:#6aaff5;
+  }
+}
+
+[data-theme="dark"] {
+  --bg:          #181818;
+  --page:        #222222;
+  --border:      #383838;
+  --text:        #e8e6e1;
+  --text2:       #cccccc;
+  --muted:       #999999;
+  --muted2:      #777777;
+  --muted3:      #555555;
+  --note-bg:     #282828;
+  --note-border: #777777;
+  --input-border:#444444;
+  --input-focus: #aaaaaa;
+  --prompt-bg:   #282828;
+  --prompt-border:#383838;
+  --btn-bg:      #2e2e2e;
+  --btn-border:  #444444;
+  --btn-hover:   #383838;
+  --btn-hover-border:#666666;
+  --btn-p-bg:    #e8e6e1;
+  --btn-p-text:  #1a1a1a;
+  --btn-p-hover: #cccccc;
+  --link:        #6aaff5;
+  --divider:     #333333;
+  --warn:        #e0a060;
+  --warn-bg:     #2a1a00;
+  --warn-border: #7a5020;
+  --brief-bg:    #1a2030;
+  --brief-border:#6aaff5;
+  --gap-a:       #2a1a00;
+  --gap-b:       #0a2010;
+  --level-bg:    #1a2030;
+  --level-border:#6aaff5;
+}
+
+[data-theme="light"] {
+  --bg:          #f7f6f3;
+  --page:        #ffffff;
+  --border:      #e0ddd8;
+  --text:        #1a1a1a;
+  --text2:       #2a2a2a;
+  --muted:       #666666;
+  --muted2:      #888888;
+  --muted3:      #aaaaaa;
+  --note-bg:     #f7f6f3;
+  --note-border: #333333;
+  --input-border:#cccccc;
+  --input-focus: #555555;
+  --prompt-bg:   #f7f6f3;
+  --prompt-border:#dddddd;
+  --btn-bg:      #f0efec;
+  --btn-border:  #bbbbbb;
+  --btn-hover:   #e5e4e0;
+  --btn-hover-border:#999999;
+  --btn-p-bg:    #1a1a1a;
+  --btn-p-text:  #ffffff;
+  --btn-p-hover: #333333;
+  --link:        #1a5fa8;
+  --divider:     #e8e5e0;
+  --warn:        #7a3a00;
+  --warn-bg:     #fff8f0;
+  --warn-border: #e0a060;
+  --brief-bg:    #f5f9ff;
+  --brief-border:#1a5fa8;
+  --gap-a:       #fff3e0;
+  --gap-b:       #e8f5e9;
+  --level-bg:    #f0f4ff;
+  --level-border:#3a5fa8;
+}
+
+/* ============================================================
+   RESET AND BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: var(--fs); }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text);
+  background: var(--bg);
+  padding: 2rem 1.25rem 5rem;
+  transition: background .2s, color .2s;
+}
+
+/* ============================================================
+   PAGE CONTAINER
+   ============================================================ */
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--page);
+  padding: 2.5rem 2rem 3rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: .15rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text);
+}
+.sub {
+  font-size: .8rem;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+  font-family: -apple-system, sans-serif;
+}
+
+/* ============================================================
+   TOOLBAR
+   ============================================================ */
+.toolbar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  padding: .6rem .75rem;
+  background: var(--note-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  align-items: center;
+}
+.toolbar-label {
+  font-family: -apple-system, sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--muted2);
+  margin-right: 4px;
+}
+
+/* ============================================================
+   ENTRY PATH CARDS
+   ============================================================ */
+.entry-paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+  margin-bottom: 2rem;
+}
+.entry-card {
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  background: var(--page);
+  transition: border-color .2s, background .2s;
+  text-align: left;
+}
+.entry-card:hover { border-color: var(--btn-p-bg); background: var(--note-bg); }
+.entry-card.selected { border-color: var(--btn-p-bg); background: var(--note-bg); }
+.entry-card-title {
+  font-family: -apple-system, sans-serif;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: .25rem;
+}
+.entry-card-desc {
+  font-family: -apple-system, sans-serif;
+  font-size: .78rem;
+  color: var(--muted2);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   LEVEL SELECTOR CARDS
+   Appear after topic is entered and Generate is clicked.
+   Task language, not ability language.
+   ============================================================ */
+.level-select {
+  margin: 1.25rem 0;
+  display: none;
+}
+.level-select-label {
+  font-family: -apple-system, sans-serif;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted2);
+  margin-bottom: .6rem;
+  display: block;
+}
+.level-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+}
+.level-card {
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  background: var(--page);
+  transition: border-color .2s, background .2s;
+  text-align: left;
+}
+.level-card:hover { border-color: var(--level-border); background: var(--level-bg); }
+.level-card.selected { border-color: var(--level-border); background: var(--level-bg); }
+.level-card-title {
+  font-family: -apple-system, sans-serif;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: .25rem;
+}
+.level-card-desc {
+  font-family: -apple-system, sans-serif;
+  font-size: .78rem;
+  color: var(--muted2);
+  line-height: 1.5;
+}
+.level-card-note {
+  font-family: -apple-system, sans-serif;
+  font-size: .72rem;
+  color: var(--muted);
+  margin-top: .35rem;
+  font-style: italic;
+}
+
+/* ============================================================
+   BRIEF TASK NOTE: one-line header above the brief
+   ============================================================ */
+.brief-task-note {
+  font-family: -apple-system, sans-serif;
+  font-size: .8rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: .9rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--divider);
+}
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+.progress {
+  display: flex;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.prog-step {
+  flex: 1;
+  padding: .5rem .4rem;
+  text-align: center;
+  font-family: -apple-system, sans-serif;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  background: var(--note-bg);
+  color: var(--inactive);
+  border-right: 1px solid var(--border);
+  transition: all .2s;
+}
+.prog-step:last-child { border-right: none; }
+.prog-step.active { background: var(--btn-p-bg); color: var(--btn-p-text); }
+.prog-step.done { color: var(--done); }
+
+/* ============================================================
+   STEP SECTIONS
+   ============================================================ */
+.step { margin-bottom: 2.5rem; }
+.step-num {
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted2);
+  font-family: -apple-system, sans-serif;
+  margin-bottom: .35rem;
+}
+h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 .5rem;
+  font-family: -apple-system, sans-serif;
+  color: var(--text);
+}
+p { margin-bottom: .9rem; color: var(--text2); }
+p:last-child { margin-bottom: 0; }
+
+/* ============================================================
+   TOPIC BANNER
+   ============================================================ */
+.topic-banner {
+  background: var(--note-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: .5rem .85rem;
+  margin-bottom: 1.25rem;
+  font-size: .85rem;
+  font-family: -apple-system, sans-serif;
+  color: var(--muted2);
+  display: none;
+  align-items: baseline;
+  gap: .4rem;
+  flex-wrap: wrap;
+}
+.topic-banner span.tval {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ============================================================
+   GAP DISPLAY
+   ============================================================ */
+.gap-display {
+  display: none;
+  margin: 1rem 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.gap-row {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  padding: .65rem 1rem;
+  font-size: .88rem;
+  line-height: 1.6;
+}
+.gap-row.gap-yours { background: var(--gap-a); }
+.gap-row.gap-field { background: var(--gap-b); }
+.gap-label {
+  font-family: -apple-system, sans-serif;
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted2);
+  min-width: 110px;
+  flex-shrink: 0;
+}
+.gap-val { color: var(--text); }
+
+/* ============================================================
+   DIVIDER
+   ============================================================ */
+.divider { border: none; border-top: 1px solid var(--divider); margin: 2.25rem 0; }
+
+/* ============================================================
+   NOTE BOX
+   ============================================================ */
+.note {
+  border-left: 3px solid var(--note-border);
+  padding: .75rem 1rem;
+  margin: 1.1rem 0;
+  font-size: .88rem;
+  background: var(--note-bg);
+  border-radius: 0 6px 6px 0;
+  line-height: 1.7;
+  color: var(--text2);
+}
+.note strong {
+  display: block;
+  font-family: -apple-system, sans-serif;
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted2);
+  margin-bottom: .3rem;
+}
+
+/* ============================================================
+   WARNING BOX
+   ============================================================ */
+.warn-box {
+  border-left: 3px solid var(--warn-border);
+  padding: .75rem 1rem;
+  margin: 1.1rem 0;
+  font-size: .85rem;
+  background: var(--warn-bg);
+  border-radius: 0 6px 6px 0;
+  line-height: 1.7;
+  color: var(--warn);
+}
+
+/* ============================================================
+   AI TAG
+   ============================================================ */
+.ai-tag {
+  display: inline-block;
+  font-family: -apple-system, sans-serif;
+  font-size: .63rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  background: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid var(--warn-border);
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* ============================================================
+   FORM LABELS AND INPUTS
+   ============================================================ */
+.lbl {
+  font-family: -apple-system, sans-serif;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted2);
+  margin-bottom: .4rem;
+  display: block;
+}
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 82px;
+  border: 1.5px solid var(--input-border);
+  border-radius: 6px;
+  padding: .7rem .9rem;
+  font-size: 1rem;
+  font-family: Georgia, serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--page);
+  resize: vertical;
+  transition: border-color .2s;
+}
+textarea:focus { outline: none; border-color: var(--input-focus); }
+textarea.has-content { border-color: var(--done); }
+textarea.step2-paste { border-color: var(--brief-border); background: var(--brief-bg); }
+textarea.step2-paste:focus { border-color: var(--level-border); }
+textarea.step2-paste.has-content { border-color: var(--level-border); }textarea::placeholder { color: var(--muted3); font-style: italic; }
+
+/* ============================================================
+   PROMPT DISPLAY BOX
+   ============================================================ */
+.prompt-box {
+  background: var(--prompt-bg);
+  border: 1px solid var(--prompt-border);
+  border-radius: 6px;
+  padding: .85rem 1rem;
+  font-size: .85rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: Georgia, serif;
+  color: var(--text2);
+  margin-bottom: .5rem;
+  min-height: 44px;
+}
+.ph { color: var(--muted3); font-style: italic; font-size: .88rem; }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: .5rem;
+  align-items: center;
+}
+a.btn, button.btn {
+  font-family: -apple-system, sans-serif;
+  font-size: .83rem;
+  padding: .45rem .95rem;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background .15s, border-color .15s;
+}
+a.btn:hover, button.btn:hover { background: var(--btn-hover); border-color: var(--btn-hover-border); }
+button.btn-p, a.btn-p { background: var(--btn-p-bg); color: var(--btn-p-text); border-color: var(--btn-p-bg); }
+button.btn-p:hover, a.btn-p:hover { background: var(--btn-p-hover); border-color: var(--btn-p-hover); }
+button.btn:disabled { opacity: .35; cursor: default; pointer-events: none; }
+button.btn.copied, button.btn.saved { color: var(--done); border-color: var(--done); background: #f0f8f0; }
+
+/* ============================================================
+   INFO BUTTON AND PANEL
+   ============================================================ */
+.info-btn {
+  background: none;
+  border: 1px solid var(--btn-border);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  font-size: .7rem;
+  font-family: -apple-system, sans-serif;
+  font-weight: 700;
+  color: var(--muted2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: border-color .15s, color .15s;
+}
+.info-btn:hover { border-color: var(--text); color: var(--text); }
+.info-panel {
+  display: none;
+  background: var(--note-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: .8rem 1rem;
+  margin-top: .5rem;
+  font-size: .83rem;
+  line-height: 1.65;
+  color: var(--text2);
+  font-family: -apple-system, sans-serif;
+}
+.info-panel.open { display: block; }
+.info-panel strong { display: block; font-size: .85rem; color: var(--text); margin-bottom: .3rem; }
+
+/* ============================================================
+   RETURN BOX
+   ============================================================ */
+.return-box {
+  border: 2px solid var(--btn-p-bg);
+  border-radius: 6px;
+  padding: .9rem 1rem;
+  margin: 1rem 0;
+  font-family: -apple-system, sans-serif;
+  font-size: .88rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--note-bg);
+}
+.return-box strong { display: block; font-size: .95rem; margin-bottom: .4rem; }
+
+/* ============================================================
+   RESEARCH BRIEF WRAPPER
+   ============================================================ */
+.brief-wrap {
+  background: var(--brief-bg);
+  border: 2px solid var(--brief-border);
+  border-radius: 8px;
+  padding: 1.5rem 1.5rem 1.25rem;
+  margin: 1.25rem 0;
+}
+.brief-orient {
+  font-family: -apple-system, sans-serif;
+  font-size: .88rem;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--divider);
+  line-height: 1.65;
+}
+.brief-orient strong { display: block; font-size: 1rem; margin-bottom: .3rem; color: var(--text); }
+.brief-section {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--divider);
+}
+.brief-section:last-of-type { border-bottom: none; margin-bottom: .5rem; padding-bottom: 0; }
+.brief-section-title {
+  font-family: -apple-system, sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted2);
+  margin-bottom: .5rem;
+}
+.brief-section p { font-size: .9rem; margin-bottom: .4rem; color: var(--text2); }
+
+/* ============================================================
+   DATABASE ALTERNATIVES BLOCK
+   Used in brief to show why not chosen and what they hold.
+   ============================================================ */
+.db-alts {
+  margin-top: .65rem;
+}
+.db-alts-label {
+  font-family: -apple-system, sans-serif;
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted2);
+  margin-bottom: .45rem;
+}
+.db-alt-item {
+  border-left: 3px solid var(--border);
+  padding: .5rem .85rem;
+  margin-bottom: .5rem;
+  font-size: .85rem;
+  font-family: -apple-system, sans-serif;
+  line-height: 1.65;
+  color: var(--text2);
+  background: var(--note-bg);
+  border-radius: 0 4px 4px 0;
+}
+.db-alt-item strong {
+  display: inline;
+  color: var(--text);
+  font-size: .87rem;
+}
+.db-alt-item .db-alt-why {
+  display: block;
+  font-size: .78rem;
+  color: var(--muted);
+  margin-top: .2rem;
+  font-style: italic;
+}
+.db-recommended-row {
+  border-left: 3px solid var(--brief-border);
+  padding: .6rem .85rem;
+  margin-bottom: .75rem;
+  font-size: .88rem;
+  font-family: -apple-system, sans-serif;
+  line-height: 1.65;
+  background: var(--brief-bg);
+  border-radius: 0 4px 4px 0;
+}
+.db-recommended-row .db-rec-name {
+  font-weight: 700;
+  color: var(--text);
+  font-size: .92rem;
+  display: block;
+  margin-bottom: .2rem;
+}
+.db-recommended-row .db-rec-reason {
+  font-size: .82rem;
+  color: var(--text2);
+  font-style: italic;
+}
+
+/* ============================================================
+   ACTION CALLOUT
+   ============================================================ */
+.action {
+  font-family: -apple-system, sans-serif;
+  font-size: .83rem;
+  color: var(--text);
+  background: var(--note-bg);
+  border-radius: 4px;
+  padding: .45rem .7rem;
+  margin-top: .4rem;
+  display: block;
+  border-left: 3px solid var(--btn-p-bg);
+  line-height: 1.65;
+}
+.action a {
+  color: var(--link) !important;
+}
+.action-item {
+  margin-bottom: .45rem;
+  line-height: 1.65;
+}
+.action-item:last-child {
+  margin-bottom: 0;
+}
+.action-label {
+  font-weight: 700;
+  color: var(--text);
+}
+/* ============================================================
+   SEARCH STRING DISPLAY
+   ============================================================ */
+.string-display {
+  font-family: 'Courier New', Courier, monospace;
+  background: var(--note-bg);
+  border: 1.5px solid var(--btn-p-bg);
+  border-radius: 6px;
+  padding: .75rem 1rem;
+  font-size: .9rem;
+  color: var(--text);
+  word-break: break-all;
+  white-space: pre-wrap;
+  margin: .5rem 0;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   CLAUDE RESPONSE READING AREA
+   ============================================================ */
+.response-area {
+  background: var(--note-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  font-size: .9rem;
+  line-height: 1.8;
+  color: var(--text2);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: .75rem 0;
+  font-family: Georgia, serif;
+}
+
+/* ============================================================
+   CHECKLIST
+   ============================================================ */
+.checklist { margin: .4rem 0 0 0; padding: 0; list-style: none; }
+.checklist li {
+  font-size: .88rem;
+  line-height: 1.65;
+  color: var(--text2);
+  padding: .35rem 0 .35rem 1.8rem;
+  position: relative;
+  border-bottom: 1px solid var(--divider);
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist li input[type="checkbox"] {
+  position: absolute;
+  left: 0;
+  top: .45rem;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  accent-color: var(--btn-p-bg);
+}
+
+/* ============================================================
+   COLLAPSIBLES
+   ============================================================ */
+details.coll {
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+details.coll summary {
+  padding: .65rem 1rem;
+  font-family: -apple-system, sans-serif;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--note-bg);
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+}
+details.coll summary::-webkit-details-marker { display: none; }
+details.coll summary .arr { font-size: .75rem; color: var(--muted2); transition: transform .2s; flex-shrink: 0; }
+details.coll[open] summary .arr { transform: rotate(90deg); }
+details.coll .cb {
+  padding: .9rem 1rem;
+  background: var(--page);
+  font-size: .88rem;
+  line-height: 1.7;
+  color: var(--text2);
+}
+details.coll .cb p { margin-bottom: .6rem; }
+details.coll .cb ol, details.coll .cb ul { margin: .4rem 0 .6rem 1.2rem; line-height: 1.75; }
+details.coll .cb li { margin-bottom: .3rem; }
+details.coll .cb a { color: var(--link); }
+
+/* ============================================================
+   STEP 2 ORIENTATION STRIP
+   ============================================================ */
+.step2-orient {
+  background: var(--note-bg);
+  border-left: 3px solid var(--done);
+  padding: .65rem 1rem;
+  margin-bottom: 1.25rem;
+  font-size: .88rem;
+  font-family: -apple-system, sans-serif;
+  color: var(--text2);
+  border-radius: 0 6px 6px 0;
+}
+
+/* ============================================================
+   STEP 1 RECORD
+   ============================================================ */
+.record {
+  background: var(--note-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.1rem;
+  margin: 1.1rem 0;
+}
+.record-title {
+  font-family: -apple-system, sans-serif;
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted2);
+  margin-bottom: .7rem;
+}
+.record-row {
+  display: flex;
+  gap: .75rem;
+  margin-bottom: .6rem;
+  font-size: .88rem;
+  align-items: flex-start;
+}
+.record-key {
+  font-family: -apple-system, sans-serif;
+  font-weight: 700;
+  font-size: .75rem;
+  min-width: 130px;
+  color: var(--muted);
+  padding-top: .15rem;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.record-val { color: var(--text); line-height: 1.6; flex: 1; }
+.empty-val { color: var(--muted3); font-style: italic; }
+
+/* ============================================================
+   ACCESS RECORD
+   ============================================================ */
+.access-record {
+  background: var(--note-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: .7rem 1rem;
+  margin: .75rem 0;
+  font-size: .83rem;
+  font-family: -apple-system, sans-serif;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.access-record strong { color: var(--text); display: block; margin-bottom: .2rem; font-size: .85rem; }
+
+/* ============================================================
+   DATABASE GRID (skip path)
+   ============================================================ */
+.db-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: .75rem 0; }
+.db-card { border: 1px solid var(--border); border-radius: 5px; padding: .65rem .8rem; background: var(--note-bg); }
+.db-card strong { display: block; font-family: -apple-system, sans-serif; font-size: .78rem; font-weight: 700; margin-bottom: .15rem; color: var(--text); }
+.db-card .db-when { font-family: -apple-system, sans-serif; font-size: .72rem; font-weight: 700; color: var(--warn); text-transform: uppercase; letter-spacing: .05em; margin-bottom: .2rem; display: block; }
+.db-card a { font-family: -apple-system, sans-serif; font-size: .72rem; color: var(--link); text-decoration: none; display: block; margin-top: .25rem; }
+.db-card span { font-size: .78rem; color: var(--text2); line-height: 1.5; display: block; }
+
+/* ============================================================
+   FILTER GRID (skip path)
+   ============================================================ */
+.filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: .6rem 0; }
+.filter-card { border: 1px solid var(--border); border-radius: 5px; padding: .6rem .75rem; background: var(--note-bg); }
+.filter-card strong { display: block; font-family: -apple-system, sans-serif; font-size: .75rem; font-weight: 700; margin-bottom: .2rem; color: var(--text); }
+.filter-card span { font-size: .78rem; color: var(--text2); line-height: 1.5; }
+
+/* ============================================================
+   GRAY LIST
+   ============================================================ */
+.gray-list {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 6px;
+  padding: .85rem 1rem;
+  margin: .75rem 0;
+  font-size: .85rem;
+  font-family: -apple-system, sans-serif;
+  color: var(--warn);
+  line-height: 1.65;
+}
+.gray-list strong { display: block; margin-bottom: .3rem; font-size: .88rem; }
+
+/* ============================================================
+   SOURCE EVAL SECTION
+   ============================================================ */
+.source-eval-section { margin-top: 2.5rem; padding-top: 2rem; border-top: 2px solid var(--divider); }
+
+/* ============================================================
+   LANG NOTE
+   ============================================================ */
+.lang-note { font-size: .78rem; color: var(--muted2); font-family: -apple-system, sans-serif; margin-top: .5rem; font-style: italic; }
+
+/* ============================================================
+   EXPIRES NOTE
+   ============================================================ */
+.expires { font-size: .75rem; color: var(--muted2); font-family: -apple-system, sans-serif; border-top: 1px solid var(--divider); padding-top: .5rem; margin-top: .5rem; }
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print {
+  body { background: #fff; padding: 0; }
+  .page { border: none; padding: 1rem; max-width: 100%; }
+  .toolbar, .progress, .entry-paths, .level-select, .btn-row,
+  textarea, .prompt-box, .return-box, details.coll,
+  #step1, #step2section, .topic-banner,
+  #skip-section, .source-eval-section { display: none !important; }
+  #step3section { display: block !important; }
+  .brief-wrap { border: 1px solid #333 !important; background: #fff !important; }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 500px) {
+  .page { padding: 1.5rem 1rem 2rem; }
+  .record-key { min-width: 90px; }
+  .prog-step { font-size: .6rem; padding: .4rem .2rem; }
+  .db-grid, .filter-grid { grid-template-columns: 1fr; }
+  .entry-paths, .level-cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <h1>SearchUPRM</h1>
+  <p class="sub">How to Enter a Research Conversation &nbsp;|&nbsp; UPRM Library &nbsp;|&nbsp; v7 2026</p>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <span class="toolbar-label">Display</span>
+    <button class="btn" id="themeBtn">Dark mode</button>
+    <button class="btn" id="fontSmBtn">A&minus;</button>
+    <button class="btn" id="fontLgBtn">A+</button>
+    <button class="btn" id="langBtn">Espa&ntilde;ol</button>
+    <button class="btn" id="printBtn">Save / Print</button>
+  </div>
+
+  <!-- LANGUAGE NOTE -->
+  <p class="lang-note" id="lang-note-en">This tool is available in Spanish. Switch at any time using the button above.</p>
+  <p class="lang-note" id="lang-note-es" style="display:none">Esta herramienta est&aacute; disponible en ingl&eacute;s. Cambia el idioma en cualquier momento con el bot&oacute;n de arriba.</p>
+
+  <!-- ENTRY PATH SELECTOR -->
+  <div class="entry-paths">
+    <div class="entry-card selected" id="card-steps" onclick="selectPath('steps')">
+      <div class="entry-card-title" id="ep-steps-title">I have a topic and need help searching</div>
+      <div class="entry-card-desc" id="ep-steps-desc">Generate a prompt, take it to Claude, come back with the response. SearchUPRM builds your research brief.</div>
+    </div>
+    <div class="entry-card" id="card-skip" onclick="selectPath('skip')">
+      <div class="entry-card-title" id="ep-skip-title">I have search terms and need a database</div>
+      <div class="entry-card-desc" id="ep-skip-desc">Go directly to UPRM databases with guidance on how to choose and use them.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STEPS PATH
+       ============================================================ -->
+  <div id="steps-path">
+
+    <!-- PROGRESS BAR -->
+    <div class="progress">
+      <div class="prog-step active" id="prog1">Step 1</div>
+      <div class="prog-step" id="prog2">Step 2</div>
+      <div class="prog-step" id="prog3">Step 3</div>
+    </div>
+
+    <!-- ORIENTATION -->
+    <div class="step">
+      <div class="step-num">What SearchUPRM does</div>
+      <h2>SearchUPRM walks you through finding peer-reviewed sources one step at a time.</h2>
+      <p>You type your topic in plain language, take a generated prompt to Claude, come back with the response, and paste it here. SearchUPRM builds your research record from what Claude returned. You do not need to remember anything between steps.</p>
+      <p>Each step explains why it exists. The reasoning behind each step is as important as the step itself.</p>
+
+      <details class="coll">
+        <summary>How the library ecosystem works <span class="arr">&#9658;</span></summary>
+        <div class="cb">
+          <p><strong>Knowledge production.</strong> A researcher finishes a study. The findings land somewhere: a journal article, a book, a dissertation, a conference paper, a government report. That document is the primary source. Most of it sits behind a paywall controlled by a publisher.</p>
+          <p><strong>Databases.</strong> A database is a curated index of scholarly content. Someone decided what to include, applied controlled vocabulary so searches work precisely, and made it searchable. The database may or may not include the full text. PsycINFO is a database. JSTOR is a database. They are built and maintained by different organizations with different content agreements.</p>
+          <p><strong>Search engines vs databases.</strong> A search engine like Google Scholar crawls the web automatically and indexes whatever it finds. No human curation. A database has editors who decide what gets indexed and how. This is why a database search with subject headings finds things Google Scholar misses. In 2026, this distinction matters more than ever: independent researchers estimated that 74 percent of newly created web pages in April 2025 contained AI-generated content. The open web is increasingly saturated with automated content that exists to game search algorithms. UPRM's subscribed databases index content that went through editorial selection before publication. That filter was already valuable. Now it is essential.</p>
+          <p><strong>Vendors and search interfaces.</strong> A vendor like EBSCO or ProQuest licenses databases from publishers and delivers them through a common search interface. UPRM pays subscription fees that give you access to bundles of databases. ProQuest is a different vendor from EBSCO with different content agreements, which is why searching both on the same topic does not return identical results.</p>
+          <p><strong>Descubridor.</strong> Descubridor is not a database. It is a search interface that sits on top of multiple EBSCO databases and the library catalog simultaneously. When Descubridor finds an article, that article actually lives in one of the underlying databases. Searching Descubridor and Academic Search Ultimate separately returns heavily overlapping results.</p>
+          <p><strong>Citation databases.</strong> Web of Science and Scopus track not just what exists but who cites whom. UPRM does not subscribe to either. Semantic Scholar is the best free alternative: it indexes over 200 million papers and shows forward and backward citation links.</p>
+          <p><strong>Full text access.</strong> Finding a record in a database does not mean you can read the article. The full text filter shows you only what UPRM's subscriptions cover right now. Everything else requires Interlibrary Loan, Unpaywall, author email, or PubMed Central.</p>
+          <p><strong>What the peer reviewed filter guarantees and what it does not.</strong> The peer reviewed filter confirms that the journal claims to conduct peer review. It does not verify that peer review was rigorous. If a paper comes from a UPRM database with both full text and peer reviewed filters applied and the publisher is not on the gray list, the probability that it is a credible source is high. Not certain, but high.</p>
+        </div>
+      </details>
+
+      <details class="coll">
+        <summary>About the AI tools in this guide <span class="ai-tag">AI</span> <span class="arr">&#9658;</span></summary>
+        <div class="cb">
+          <p>This tool uses Claude and Consensus to help you build a search strategy. Both are AI tools. AI tools can make mistakes, invent sources, and produce confident-sounding errors. They are useful here for orientation and vocabulary, not as sources. Do not cite anything an AI tool tells you without first verifying it in a peer-reviewed database.</p>
+          <p><strong>What the prompts in this tool are doing.</strong> SearchUPRM builds each prompt from your topic to extract specific things Claude would not volunteer on its own: the vocabulary your field uses, the tension between disciplines, and a structured handoff to a specific database. The prompt is a question with a shape. Knowing the shape is part of learning to use AI tools critically rather than passively.</p>
+        </div>
+      </details>
+
+      <details class="coll">
+        <summary>What counts as an acceptable source? <span class="arr">&#9658;</span></summary>
+        <div class="cb">
+          <p>The requirement depends on your assignment. Ask your instructor before you search, not after.</p>
+          <p><strong>Peer-reviewed journal articles</strong> are the safest choice for almost any academic assignment.</p>
+          <p><strong>Scholarly books from university presses</strong> go through editorial review. In fields like political science, philosophy, history, and strategic studies, foundational arguments often live in books. Ask your instructor if books are acceptable before you cite one.</p>
+          <p><strong>Dissertations and theses</strong> represent supervised original research. They are not peer reviewed in the same way as journal articles. Whether you can cite one depends on your assignment. Be transparent with your instructor about what it is and why you are using it.</p>
+          <p><strong>Government and institutional reports</strong> from agencies like the CDC, EPA, Census Bureau, Puerto Rico government agencies, and NIH are authoritative primary sources for policy, public health, environmental, and legal topics. Not peer reviewed but legitimate.</p>
+          <p><strong>Wikipedia, blogs, news articles, and popular magazines</strong> are useful for getting oriented but are not acceptable as sources in academic writing. A well-maintained Wikipedia page with citations is one of the fastest maps to the peer-reviewed literature on a topic. Scroll to the footnotes. Follow the trail back to the original source.</p>
+        </div>
+      </details>
+
+      <details class="coll">
+        <summary>Energy use and environmental impact <span class="arr">&#9658;</span></summary>
+        <div class="cb">
+          <p><strong>Your session.</strong> SearchUPRM runs two Claude queries per Level 2 session, one to find your search terms and one to map the literature. A Level 1 session uses one query. Each prompt is approximately 900 words. A complete Level 2 session uses an estimated 0.003 to 0.01 kWh in AI compute. For comparison: charging a phone from dead uses 0.01 to 0.015 kWh. Microwaving leftovers for two minutes uses roughly 0.05 kWh.</p>
+          <p><strong>The aggregate.</strong> Global data centers consumed 415 terawatt-hours of electricity in 2024, roughly 1.5 percent of worldwide electricity, and are projected to more than double to 945 terawatt-hours by 2030, with AI as the primary driver.</p>
+          <p><strong>Training vs inference.</strong> Training a model like GPT-4 was a one-time cost of roughly 50 gigawatt-hours. Every query sent after that is inference. Inference now accounts for 80 to 90 percent of total AI energy consumption.</p>
+          <p><strong>What the energy is being used for.</strong> A significant share of the doubling is driven by AI-generated content that nobody asked for. Independent researchers estimated that 74 percent of newly created web pages in April 2025 contained AI-generated content, much of it produced to game search algorithms. Using AI deliberately for a specific purpose is the opposite of that, but you are participating in the same infrastructure.</p>
+          <p><strong>Water.</strong> Google reports 0.26 milliliters of water per Gemini prompt for cooling. Anthropic does not publish this figure for Claude. A single large data center in France requires 500 million liters of drinking water annually.</p>
+          <p><strong>The disclosure gap.</strong> Most major AI companies do not publish per-query energy or water figures. The numbers above come from independent researchers working with partial information. That gap is a policy problem, not a technical limitation.</p>
+          <div class="expires">Figures current as of early 2026. Verify against updated sources after January 2027.</div>
+        </div>
+      </details>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ============================================================
+         STEP 1: Topic input, level select, prompt generation
+         ============================================================ -->
+    <div class="step" id="step1">
+      <div class="step-num">Step 1 of 3 -- Find your search terms</div>
+      <h2>Type your topic in your own words</h2>
+      <p>Do not worry about vocabulary. That is what this step finds out. Write a question, a topic, a few phrases. You will see your original words alongside what the field actually calls your topic. That gap is the lesson.</p>
+
+      <details class="coll">
+        <summary>Why this step exists <span class="arr">&#9658;</span></summary>
+        <div class="cb">
+          <p>Databases do not index the way people talk. They index the way academic fields think. The terms a field uses to name a concept are the product of decades of debate and are more precise than everyday language. A search using those terms finds the literature. A search in everyday language often does not. This step gets you the right terms and shows you why your original words were a starting point, not a search strategy.</p>
+        </div>
+      </details>
+
+      <details class="coll">
+        <summary>If your topic feels very broad <span class="arr">&#9658;</span></summary>
+        <div class="cb">
+          <p>"Climate change" is a field, not a question. Try finishing one of these: I want to know whether... I am trying to understand why... I want to find out what happens when... Type that sentence below. A focused question produces a focused search.</p>
+        </div>
+      </details>
+
+      <div style="margin:1.1rem 0 .5rem">
+        <label class="lbl" for="tin" id="topic-lbl">Your topic</label>
+        <textarea id="tin" placeholder="Use your own words. A question, a topic, a few phrases."></textarea>
+        <div class="btn-row" style="margin-top:.6rem">
+          <button class="btn btn-p" id="genbtn">Generate prompt</button>
+          <button class="btn" id="clearbtn">Start over</button>
+        </div>
+      </div>
+
+      <!-- LEVEL SELECTOR: appears after Generate is clicked -->
+      <div class="level-select" id="level-select">
+        <span class="level-select-label" id="level-select-label">What do you need right now?</span>
+        <div class="level-cards">
+          <div class="level-card" id="card-l1" onclick="selectLevel(1)">
+            <div class="level-card-title" id="lc1-title">I need a source for an assignment</div>
+            <div class="level-card-desc" id="lc1-desc">Get the right database, a search string, and one sentence to orient you. One prompt, one Claude session.</div>
+            <div class="level-card-note" id="lc1-note">Best for: single-source assignments, first pass, time-limited.</div>
+          </div>
+          <div class="level-card" id="card-l2" onclick="selectLevel(2)">
+            <div class="level-card-title" id="lc2-title">I am writing a paper and need to understand the field</div>
+            <div class="level-card-desc" id="lc2-desc">Map the literature: load-bearing papers, current debate, what your argument must address. Two prompts, two Claude sessions.</div>
+            <div class="level-card-note" id="lc2-note">Best for: research papers, literature reviews, anything requiring multiple sources.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generated prompt and paste area -->
+      <div id="p1section" style="display:none; margin-top:1.25rem">
+
+        <div class="topic-banner" id="banner1">
+          <span id="banner1-label">Your topic:</span>
+          <span class="tval" id="banner1-val"></span>
+        </div>
+
+        <details class="coll" id="aipath1">
+          <summary id="aipath1-summary">Use AI to find your search terms <span class="ai-tag">AI</span> <span class="arr">&#9658;</span></summary>
+          <div class="cb">
+            <label class="lbl" id="prompt1-lbl">Prompt -- copy this into Claude</label>
+            <div class="prompt-box" id="p1box"><span class="ph">Select your level above first.</span></div>
+            <div class="btn-row">
+              <button class="btn btn-p" id="copy1btn" disabled>Copy prompt</button>
+              <a class="btn" href="https://claude.ai" target="_blank">Open Claude <span class="ai-tag">AI</span></a>
+              <button class="info-btn" onclick="toggleInfo('info-claude1')" title="What is Claude?">?</button>
+              <a class="btn" href="https://www.perplexity.ai" target="_blank">Open Perplexity <span class="ai-tag">AI</span></a>
+              <button class="info-btn" onclick="toggleInfo('info-perplexity1')" title="What is Perplexity?">?</button>
+            </div>
+            <div class="info-panel" id="info-claude1">
+              <strong>What is Claude?</strong>
+              Claude is a large language model made by Anthropic. It does not search the internet. It reasons through the structure of your question using patterns from its training data. It is useful here for vocabulary and field orientation. It can make mistakes. Do not cite it as a source.
+            </div>
+            <div class="info-panel" id="info-perplexity1">
+              <strong>What is Perplexity?</strong>
+              Perplexity is an AI search tool that queries the live web and cites its sources. Useful for verifying a claim quickly or finding a recent source. Verify anything it returns in a UPRM database before citing it.
+            </div>
+            <p style="margin-top:.7rem; font-size:.83rem; color:var(--muted)" id="copy-hint-1">To copy on a computer: click Copy prompt, or click inside the prompt box and press Ctrl+A then Ctrl+C. On a phone or tablet: tap and hold inside the prompt text, tap Select All, then tap Copy.</p>
+
+            <div class="return-box" id="return1" style="display:none">
+              <strong id="return1-head">When you have read the response, copy it and return here.</strong>
+              <span id="return1-body">To copy on a computer: press Ctrl+A then Ctrl+C. On a phone or tablet: tap and hold anywhere in the response, tap Select All, tap Copy. Then paste everything into the box below.</span>
+            </div>
+
+            <div id="paste1section" style="display:none; margin-top:.75rem">
+              <label class="lbl" for="result1" id="paste1-lbl">Paste Claude's full response here</label>
+              <textarea id="result1" style="min-height:130px" placeholder="Paste everything Claude returned. Do not edit it."></textarea>
+              <div class="btn-row" style="margin-top:.6rem">
+                <button class="btn btn-p" id="parse1btn">Save and continue to Step 2</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="coll" style="margin-top:.6rem">
+          <summary>Find your search terms without AI <span class="arr">&#9658;</span></summary>
+          <div class="cb">
+            <p>This is the traditional path. It teaches the same lesson: the vocabulary the database uses is not the vocabulary you started with.</p>
+            <ol>
+              <li>Go to <a href="https://libguides.uprm.edu/az/databases" target="_blank">libguides.uprm.edu/az/databases</a>. Log in with your university email. Open the All Subjects filter and choose the discipline closest to your topic.</li>
+              <li>Apply Full Text and Peer Reviewed filters. Type your topic as a simple keyword search. You are looking for one article that seems relevant.</li>
+              <li>Open that article's record. Look at the Subject Terms or Descriptors listed. Those are the controlled vocabulary terms the database uses for your topic. Write them down.</li>
+              <li>Search again using those subject terms. Your results will be more focused and more relevant.</li>
+            </ol>
+            <p style="margin-top:.5rem">The subject terms you find in step 3 are the same terms the AI path extracts from Claude. The process is identical. The AI path is faster. This path makes every step visible.</p>
+          </div>
+        </details>
+
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ============================================================
+         STEP 2: Literature map (Level 2 only)
+         For Level 1, Step 2 is skipped and brief renders directly.
+         ============================================================ -->
+    <div class="step" id="step2section" style="display:none">
+      <div class="step-num" id="step2-num">Step 2 of 3 -- Map the conversation</div>
+      <h2>Find the papers the field cannot stop citing</h2>
+
+      <div class="step2-orient" id="step2-orient">Step 1 is complete. Step 2 maps the literature: which papers the conversation is organized around, where the live debate is, and what your paper must address before it can argue anything original.</div>
+
+      <div class="topic-banner" id="banner2" style="display:flex">
+        <span id="banner2-label">Your topic:</span>
+        <span class="tval" id="banner2-val"></span>
+      </div>
+
+      <div class="gap-display" id="gap-display">
+        <div class="gap-row gap-yours">
+          <span class="gap-label" id="gap-label-yours">You said</span>
+          <span class="gap-val" id="gap-yours-val"></span>
+        </div>
+        <div class="gap-row gap-field">
+          <span class="gap-label" id="gap-label-field">Field calls it</span>
+          <span class="gap-val" id="gap-field-val"></span>
+        </div>
+      </div>
+
+      <div class="record">
+        <div class="record-title" id="rec-title">What Step 1 found</div>
+        <div class="record-row">
+          <span class="record-key" id="rec-key-terms">Search string</span>
+          <span class="record-val" id="rec-terms"><span class="empty-val">--</span></span>
+        </div>
+        <div class="record-row">
+          <span class="record-key" id="rec-key-db">Database</span>
+          <span class="record-val" id="rec-db"><span class="empty-val">--</span></span>
+        </div>
+        <div class="record-row">
+          <span class="record-key" id="rec-key-head">Subject heading</span>
+          <span class="record-val" id="rec-heading"><span class="empty-val">--</span></span>
+        </div>
+      </div>
+
+      <details class="coll">
+        <summary>My instructor gave me a date limit <span class="arr">&#9658;</span></summary>
+        <div class="cb">
+          <p>Follow the date limit. At the same time: some topics have foundational papers published decades ago that the current literature is still actively citing. These papers are not old. They are structural.</p>
+          <p>Run your search twice: once with your instructor's date limit, once without. If a paper from outside the limit keeps appearing in the reference lists of your recent sources, it is load-bearing and worth knowing about.</p>
+          <p>If you want to include a paper outside your date limit, here is language you can use with your instructor:</p>
+          <div class="action">"This source predates the assigned date range. I am including it because it is foundational to the current literature on this topic. It established the framework that papers within the date range are still responding to. I can provide citation evidence for this if helpful."</div>
+        </div>
+      </details>
+
+      <details class="coll">
+        <summary>The source I need is a book, not a journal article <span class="arr">&#9658;</span></summary>
+        <div class="cb">
+          <p>In some fields, political science, philosophy, history, strategic studies, literary criticism, the most important arguments live in books published by university presses. Ask your instructor if books are acceptable before you cite one.</p>
+          <ol>
+            <li>Check the UPRM library catalog at <a href="https://www.uprm.edu/library" target="_blank">uprm.edu/library</a>.</li>
+            <li>Submit an Interlibrary Loan request if UPRM does not have it. Free, most requests filled within a few days.</li>
+            <li>Search WorldCat at <a href="https://www.worldcat.org" target="_blank">worldcat.org</a> to find which libraries hold it.</li>
+            <li>Check the Internet Archive at <a href="https://archive.org" target="_blank">archive.org</a> for older scholarly texts available legally in full text.</li>
+            <li>Email the author. Identify yourself as a UPRM student, name the book or chapter, and ask for a copy.</li>
+          </ol>
+        </div>
+      </details>
+
+      <div style="margin-top:1rem">
+        <label class="lbl" id="prompt2-lbl">Second and final prompt -- copy this into Claude or Consensus</label>
+        <div class="prompt-box" id="p2box"><span class="ph">--</span></div>
+        <div class="btn-row">
+          <button class="btn btn-p" id="copy2btn" disabled>Copy prompt</button>
+          <a class="btn" href="https://claude.ai" target="_blank">Open Claude <span class="ai-tag">AI</span></a>
+          <button class="info-btn" onclick="toggleInfo('info-claude2')" title="What is Claude?">?</button>
+          <a class="btn" href="https://consensus.app" target="_blank">Open Consensus <span class="ai-tag">AI</span></a>
+          <button class="info-btn" onclick="toggleInfo('info-consensus')" title="What is Consensus?">?</button>
+        </div>
+        <div class="info-panel" id="info-claude2">
+          <strong>What is Claude?</strong>
+          Claude maps the literature: which fields own each concept, which papers are load-bearing, where the live debate is. It does not search databases. Verify any paper it names before citing it.
+        </div>
+        <div class="info-panel" id="info-consensus">
+          <strong>What is Consensus?</strong>
+          Consensus searches peer-reviewed literature directly and summarizes findings. Unlike Claude, it queries actual papers. Better than Claude for finding specific papers once you have the right terms. Verify any paper it names in a UPRM database before citing it.
+        </div>
+        <p style="margin-top:.6rem; font-size:.83rem; color:var(--muted)">This is the second and final prompt. To copy: click Copy prompt, or press Ctrl+A then Ctrl+C. On a phone: tap and hold, Select All, Copy.</p>
+      </div>
+
+      <div class="return-box" id="return2" style="display:none">
+        <strong>When you have read the response, copy it and return here.</strong>
+        To copy: Ctrl+A then Ctrl+C, or click the copy icon if you see one. On a phone: tap and hold, Select All, Copy. Then paste everything into the box below.
+      </div>
+
+      <div style="margin-top:.75rem">
+<label class="lbl" for="result2">Paste Claude's literature map response here</label>
+        <textarea id="result2" class="step2-paste" style="min-height:130px" placeholder="Paste everything Claude returned. Do not edit it."></textarea>        <div class="btn-row" style="margin-top:.6rem">
+          <button class="btn btn-p" id="parse2btn">Save and continue to Step 3</button>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ============================================================
+         STEP 3: Research brief
+         Level 1 brief and Level 2 brief share this section.
+         Level-specific sections shown/hidden by JS.
+         ============================================================ -->
+    <div class="step" id="step3section" style="display:none">
+      <div class="step-num">Step 3 of 3 -- Your research brief</div>
+      <h2 id="step3-heading">You are ready to search.</h2>
+
+      <div class="topic-banner" id="banner3" style="display:flex">
+        <span id="banner3-label">Your topic:</span>
+        <span class="tval" id="banner3-val"></span>
+      </div>
+
+      <div class="brief-wrap">
+        <div class="brief-orient">
+          <strong id="brief-title">Your research brief</strong>
+          <span id="brief-intro">This was built from your topic and what you found in Steps 1 and 2. Read it before you open any database. Save or print it before you close this page.</span>
+        </div>
+
+<p class="brief-task-note" id="brief-task-note">This brief is built for your current task. Run SearchUPRM again when your needs change.</p>
+          <p class="brief-task-note" id="brief-db-note">The recommended database is Claude's best judgment for your topic, not the only valid choice. If your results are thin, try the alternatives listed below.</p>
+        <!-- Gap: student words vs field terms -->
+        <div class="brief-section">
+          <div class="brief-section-title" id="bs-vocab-title">Your topic</div>
+          <p><strong id="bs-typed-label">What you typed:</strong> <span id="b-originalwords">--</span></p>
+          <p><strong id="bs-field-label">What the field calls it:</strong> <span id="b-fieldterms">--</span></p>
+          <span class="action" id="bs-gap-action">The gap between these two is why keyword searches fail. Use the field terms when you type into the database, not your original words.</span>
+        </div>
+
+        <!-- How to search -->
+        <div class="brief-section">
+          <div class="brief-section-title" id="bs-search-title">How to search</div>
+<div class="db-recommended-row" id="b-db-recommended-row">
+            <span class="db-rec-name" id="b-db">--</span>
+            <span class="db-rec-reason" id="b-db-reason" style="display:none"></span>
+          </div>          <p><strong id="bs-head-label">Subject heading:</strong> <span id="b-heading">--</span></p>
+          <p><strong id="bs-string-label">Search string:</strong> <span id="b-terms">--</span></p>
+
+          <!-- Database alternatives block -->
+          <div class="db-alts" id="db-alts-block" style="display:none">
+            <div class="db-alts-label" id="db-alts-label">Also consider</div>
+            <div id="db-alts-items"></div>
+          </div>
+
+          <div class="action" id="bs-search-action">
+            <div class="action-item"><span class="action-label">Go to</span> <a href="https://libguides.uprm.edu/az/databases" target="_blank">libguides.uprm.edu/az/databases</a>, find your database, and log in.</div>
+            <div class="action-item"><span class="action-label">Filters</span> Apply Full Text and Peer Reviewed before you run any search.</div>
+            <div class="action-item" id="action-vocab-note"><span class="action-label">EBSCO databases</span> (PsycINFO, CINAHL, Environment Complete, Academic Search Ultimate): look up your subject heading in the Thesaurus first.</div>
+            <div class="action-item"><span class="action-label">ProQuest databases</span> (Political Science, Sociology, Criminal Justice, Social Science, Public Health): use Advanced Search, search the Subject field directly.</div>
+            <div class="action-item"><span class="action-label">Access error?</span> Email library@uprm.edu with the database name and the error message.</div>
+          </div>
+
+        <!-- Orienting sentence (Level 1 only) -->
+        <div class="brief-section" id="l1-orient-section" style="display:none">
+          <div class="brief-section-title" id="bs-orient-title">Before you open the database</div>
+          <p id="b-orient-sentence">--</p>
+        </div>
+
+        <!-- Load-bearing text (Level 2 only) -->
+        <div class="brief-section" id="l2-loadbearing-section" style="display:none">
+          <div class="brief-section-title" id="bs-lb-title">The load-bearing text</div>
+          <p id="b-loadbearing">--</p>
+          <div class="btn-row" style="margin-top:.5rem">
+            <a class="btn" href="https://www.semanticscholar.org" target="_blank">Semantic Scholar <span class="ai-tag">AI</span></a>
+            <button class="info-btn" onclick="toggleInfo('info-semantic')" title="What is Semantic Scholar?">?</button>
+            <a class="btn" href="https://www.researchrabbit.ai" target="_blank">Research Rabbit <span class="ai-tag">AI</span></a>
+            <button class="info-btn" onclick="toggleInfo('info-rabbit')" title="What is Research Rabbit?">?</button>
+          </div>
+          <div class="info-panel" id="info-semantic">
+            <strong>What is Semantic Scholar?</strong>
+            A free academic search engine built by the Allen Institute for AI. It indexes over 200 million scholarly papers and shows you forward citations (who cites this paper) and backward citations (what this paper cites). The best free alternative to Web of Science for citation tracking. Search the load-bearing paper's title, open the record, click Cited By. That list is the forward trail of the conversation.
+          </div>
+          <div class="info-panel" id="info-rabbit">
+            <strong>What is Research Rabbit?</strong>
+            A free citation network visualizer. You give it a paper and it builds a visual map of that paper's citation network. Go to researchrabbit.ai, create a free account, and paste the title of the load-bearing paper.
+          </div>
+          <span class="action">Find this paper first. Search the title in your UPRM database with the full text filter. If it is not available, submit an ILL request at <a href="https://unilib.uprm.edu/uhtbin/cgisirsi.exe/0/GENLIBRARY/0/63/1098/X" target="_blank">UPRM ILL</a>. While you wait, use Semantic Scholar to see who has cited this paper since publication, and Research Rabbit to see the full citation network.</span>
+        </div>
+
+        <!-- Current debate: Level 2 only, full Claude response -->
+        <div class="brief-section" id="l2-debate-section" style="display:none">
+          <div class="brief-section-title" id="bs-debate-title">The current debate and what your paper must address</div>
+          <div class="response-area" id="b-response-area">--</div>
+          <div class="btn-row" style="margin-top:.5rem">
+            <a class="btn" href="https://unpaywall.org" target="_blank">Unpaywall</a>
+            <button class="info-btn" onclick="toggleInfo('info-unpaywall')" title="What is Unpaywall?">?</button>
+            <a class="btn" href="https://unilib.uprm.edu/uhtbin/cgisirsi.exe/0/GENLIBRARY/0/63/1098/X" target="_blank">ILL at UPRM</a>
+          </div>
+          <div class="info-panel" id="info-unpaywall">
+            <strong>What is Unpaywall?</strong>
+            A free browser extension that automatically finds legal open-access versions of papers as you browse. Install it once at unpaywall.org and it works everywhere.
+          </div>
+          <span class="action">Find the papers named above in your UPRM database with the full text filter applied. If a paper is not available: try Unpaywall, check PubMed Central at <a href="https://ncbi.nlm.nih.gov/pmc" target="_blank">ncbi.nlm.nih.gov/pmc</a> for biomedical papers, or email the corresponding author identifying yourself as a UPRM student.</span>
+        </div>
+
+        <!-- Checklist: Level 2 only -->
+        <div class="brief-section" id="checklist-section" style="display:none">
+          <div class="brief-section-title" id="bs-checklist-title">What your paper must address before it can make an original argument</div>
+          <p style="font-size:.85rem; margin-bottom:.6rem; color:var(--text2)" id="bs-checklist-note">Work through this list before you draft.</p>
+          <ul class="checklist" id="checklist-items"></ul>
+        </div>
+
+        <!-- When you find one good article: both levels -->
+        <div class="brief-section">
+          <div class="brief-section-title" id="bs-onegood-title">When you find one good article</div>
+          <span class="action" id="bs-onegood-action">Stop searching and start navigating. Click the subject headings on that record to find related papers. Read the reference list. Use Semantic Scholar to trace forward citations. Paste it into Research Rabbit to see the network. One good article is a door, not an endpoint.</span>
+        </div>
+
+        <div class="access-record">
+          <strong id="bs-access-title">Keep an access record</strong>
+          <span id="bs-access-body">For each source you use, note where you found the full text (database name, ILL, author email, PubMed Central) and the date you accessed it.</span>
+        </div>
+
+        <div class="btn-row" style="margin-top:1rem">
+          <button class="btn btn-p" id="copyBriefBtn">Copy brief to clipboard</button>
+          <button class="btn" id="printBriefBtn">Save / Print</button>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:1.25rem">
+        <a class="btn btn-p" href="https://libguides.uprm.edu/az/databases" target="_blank">Go to UPRM databases</a>
+        <a class="btn" href="https://www.semanticscholar.org" target="_blank">Semantic Scholar <span class="ai-tag">AI</span></a>
+        <a class="btn" href="https://www.researchrabbit.ai" target="_blank">Research Rabbit <span class="ai-tag">AI</span></a>
+      </div>
+    </div>
+
+  </div><!-- end steps-path -->
+
+  <!-- ============================================================
+       SKIP PATH
+       ============================================================ -->
+  <div id="skip-path" style="display:none">
+    <div class="step">
+      <div class="step-num">Find your database</div>
+      <h2>Choose the right database for your topic</h2>
+      <p>The right database depends on your discipline, what you need, and which vendor your library uses.</p>
+
+      <details class="coll" open>
+        <summary>Understand what you are choosing between <span class="arr">&#9658;</span></summary>
+        <div class="cb">
+          <p><strong>Database vs search engine vs search interface.</strong> A database is a curated collection with quality control. A search engine like Google Scholar crawls the web automatically with no curation. A search interface is the software you use to query either one.</p>
+          <p><strong>Vendor matters.</strong> EBSCO and ProQuest are the two main vendors at UPRM. They have different content agreements. Descubridor and Academic Search Ultimate are both EBSCO products. ProQuest One Academic is a genuinely different content pool worth checking separately.</p>
+          <p><strong>Full text vs citation tracking.</strong> EBSCO and ProQuest give you the article. For citation tracking, use Semantic Scholar (free, 200 million papers) or Google Scholar.</p>
+          <p><strong>The peer reviewed filter</strong> confirms that the journal claims to conduct peer review. It does not verify that peer review was rigorous.</p>
+          <p><strong>EBSCO databases use a Thesaurus</strong> for controlled vocabulary. Look up your subject term in the Thesaurus before searching. <strong>ProQuest databases do not have a Thesaurus browser.</strong> Use Advanced Search and search the Subject field directly. The autocomplete will suggest standardized terms.</p>
+        </div>
+      </details>
+
+      <details class="coll">
+        <summary>Multidisciplinary databases <span class="arr">&#9658;</span></summary>
+        <div class="cb">
+          <div class="db-grid">
+            <div class="db-card">
+              <strong>Descubridor (EDS)</strong>
+              <span class="db-when">Use when: you do not know which subject database fits</span>
+              <span>Searches across many UPRM-subscribed EBSCO databases and the catalog simultaneously. A first pass for orientation. Searching Descubridor and Academic Search Ultimate separately returns heavily overlapping results.</span>
+              <a href="https://www.uprm.edu/library" target="_blank">Access via uprm.edu/library</a>
+            </div>
+            <div class="db-card">
+              <strong>ProQuest One Academic</strong>
+              <span class="db-when">Use when: you want results from a different vendor</span>
+              <span>ProQuest is a different vendor from EBSCO with different content agreements. Strong for social sciences, education, business, and dissertations. Genuinely different results from EBSCO. No Thesaurus: use the Subject field in Advanced Search.</span>
+              <a href="https://libguides.uprm.edu/az/databases" target="_blank">Access via A-Z list</a>
+            </div>
+            <div class="db-card">
+              <strong>Academic Search Ultimate</strong>
+              <span class="db-when">Use when: you want precision within EBSCO</span>
+              <span>An EBSCO database. Same vendor as Descubridor but focused on one database with better controlled vocabulary. Use the EBSCO Thesaurus to find subject headings before searching.</span>
+              <a href="https://libguides.uprm.edu/az/databases" target="_blank">Access via A-Z list</a>
+            </div>
+            <div class="db-card">
+              <strong>JSTOR</strong>
+              <span class="db-when">Use when: you need deep journal archives</span>
+              <span>Operated by ITHAKA, a nonprofit. Licenses journal archives back to volume one for many titles. Strong for foundational literature across humanities, social sciences, and sciences. Science backfiles are often a decade or more behind current issues.</span>
+              <a href="https://www.jstor.org" target="_blank">jstor.org</a>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="coll">
+        <summary>Subject databases by discipline <span class="arr">&#9658;</span></summary>
+        <div class="cb">
+          <p style="margin-bottom:.75rem">For any discipline, go to <a href="https://libguides.uprm.edu/az/databases" target="_blank">libguides.uprm.edu/az/databases</a>, open All Subjects, and choose your field.</p>
+          <div class="db-grid">
+            <div class="db-card">
+              <strong>Biology and Life Sciences</strong>
+              <span>PubMed (free, National Library of Medicine index), BioOne, Biological Abstracts, ScienceDirect, SpringerLink, Annual Reviews. PubMed uses MeSH (Medical Subject Headings): look up your MeSH term at the MeSH Database before searching.</span>
+              <a href="https://libguides.uprm.edu/biology-resources" target="_blank">UPRM Biology guide</a>
+            </div>
+            <div class="db-card">
+              <strong>Biomedical</strong>
+              <span>MEDLINE through EBSCO gives more precise filtering than PubMed alone because the full text filter shows what UPRM subscribes to through established publishers. Use the EBSCO Thesaurus with MeSH terms.</span>
+              <a href="https://libguides.uprm.edu/az/databases" target="_blank">Access via A-Z list</a>
+            </div>
+            <div class="db-card">
+              <strong>Physics</strong>
+              <span>APS Journals, IOP Publishing Open Access, PROLA, IEEE Xplore, arXiv (preprints only). Keyword searching is standard in physics; controlled vocabulary is less central than in social sciences.</span>
+              <a href="https://libguides.uprm.edu/physics-resources" target="_blank">UPRM Physics guide</a>
+            </div>
+            <div class="db-card">
+              <strong>Engineering</strong>
+              <span>Engineering Village (Compendex), IEEE Xplore, ASCE Digital Library, ASME Digital Collection, ASTM Compass, Applied Science and Technology Source Ultimate. Engineering Village uses the Ei Thesaurus for controlled vocabulary.</span>
+              <a href="https://libguides.uprm.edu/az/databases" target="_blank">A-Z list, filter by Ingenieria</a>
+            </div>
+            <div class="db-card">
+              <strong>Chemistry</strong>
+              <span>SciFinder, ACS Publications, CHEMnetBASE, ScienceDirect. SciFinder uses CAS Registry for chemical substance searching alongside keyword and author searching.</span>
+              <a href="https://libguides.uprm.edu/az/databases" target="_blank">A-Z list, filter by Quimica</a>
+            </div>
+            <div class="db-card">
+              <strong>Psychology and Behavioral Sciences</strong>
+              <span>APA PsycINFO (EBSCO, use APA Thesaurus), APA PsycArticles, ProQuest One Psychology, PSICODOC (Spanish language). PsycINFO is the authoritative index for psychology. Use the APA Thesaurus for subject headings.</span>
+              <a href="https://libguides.uprm.edu/az/databases" target="_blank">A-Z list, filter by Psicologia</a>
+            </div>
+            <div class="db-card">
+              <strong>Political Science and International Relations</strong>
+              <span>Political Science Database (ProQuest, use Subject field in Advanced Search), Military Database, JSTOR, ProQuest One Academic. No Thesaurus in ProQuest: search the Subject field and use autocomplete to find standardized terms.</span>
+              <a href="https://libguides.uprm.edu/az/databases" target="_blank">A-Z list, filter by Ciencias Politicas</a>
+            </div>
+            <div class="db-card">
+              <strong>Sociology</strong>
+              <span>Sociology Database (ProQuest, use Subject field), Academic Search Ultimate (EBSCO, use Thesaurus). ProQuest has no Thesaurus browser: use Advanced Search, Subject field, and let autocomplete guide your term selection.</span>
+              <a href="https://libguides.uprm.edu/az/databases" target="_blank">A-Z list</a>
+            </div>
+            <div class="db-card">
+              <strong>Criminal Justice</strong>
+              <span>Criminal Justice Database (ProQuest, use Subject field in Advanced Search). Good full-text coverage for major criminology journals. Free supplement: NCJRS at <a href="https://www.ncjrs.gov" target="_blank">ncjrs.gov</a> for government reports.</span>
+              <a href="https://libguides.uprm.edu/az/databases" target="_blank">A-Z list</a>
+            </div>
+            <div class="db-card">
+              <strong>Public Health</strong>
+              <span>ProQuest Public Health (use Subject field), PubMed (MeSH terms). ProQuest Public Health captures policy documents and grey literature that PubMed does not index. Run parallel searches in both for full coverage.</span>
+              <a href="https://libguides.uprm.edu/az/databases" target="_blank">A-Z list</a>
+            </div>
+            <div class="db-card">
+              <strong>Caribbean and Puerto Rico</strong>
+              <span>Caribbean Search, Digital Library of the Caribbean (dLOC), Archivo Digital Nacional de Puerto Rico, Enciclopedia de Puerto Rico, Fuente Academica Plus, SciELO, REDALyC, LILACS.</span>
+              <a href="https://libguides.uprm.edu/az/databases" target="_blank">A-Z list, filter by Puerto Rico</a>
+            </div>
+            <div class="db-card">
+              <strong>Agriculture and Environmental Sciences</strong>
+              <span>AGRICOLA, Agriculture Science Database, CABI Digital Library, Environment Complete (EBSCO, use Thesaurus), GreenFILE, National Sea Grant Library.</span>
+              <a href="https://libguides.uprm.edu/az/databases" target="_blank">A-Z list, filter by Agricultura</a>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="coll">
+        <summary>How to use database filters effectively <span class="arr">&#9658;</span></summary>
+        <div class="cb">
+          <p>Apply filters before you look at any results. Most databases show these in a left sidebar or at the top of results.</p>
+          <div class="filter-grid">
+            <div class="filter-card">
+              <strong>Full Text</strong>
+              <span>Shows only results you can read right now. Apply this first, always. This single filter is the primary advantage of a library database over Google Scholar.</span>
+            </div>
+            <div class="filter-card">
+              <strong>Peer Reviewed</strong>
+              <span>Removes magazines, trade publications, and newspapers. Apply this unless your instructor explicitly permits non-peer-reviewed sources.</span>
+            </div>
+            <div class="filter-card">
+              <strong>Date Range</strong>
+              <span>Apply your instructor's date limit after running the search once without it. Running without the limit first shows you what exists outside the range, including potentially load-bearing older papers.</span>
+            </div>
+            <div class="filter-card">
+              <strong>Language</strong>
+              <span>If you read Spanish, opening this filter gives you access to substantial scholarship, particularly on topics relevant to Latin America and Puerto Rico. This is a real research advantage most students do not use.</span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="btn-row" style="margin-top:1rem">
+        <a class="btn btn-p" href="https://libguides.uprm.edu/az/databases" target="_blank">Go to UPRM databases</a>
+        <a class="btn" href="https://pubmed.ncbi.nlm.nih.gov" target="_blank">PubMed</a>
+        <a class="btn" href="https://www.jstor.org" target="_blank">JSTOR</a>
+        <a class="btn" href="https://ieeexplore.ieee.org" target="_blank">IEEE Xplore</a>
+        <a class="btn" href="https://www.uprm.edu/library" target="_blank">UPRM Library</a>
+      </div>
+    </div>
+  </div><!-- end skip-path -->
+
+  <!-- SOURCE EVALUATION -->
+  <div class="source-eval-section">
+    <details class="coll">
+      <summary>How to evaluate a source you are not sure about <span class="arr">&#9658;</span></summary>
+      <div class="cb">
+        <p>If a paper comes from a UPRM database with both full text and peer reviewed filters applied and the publisher is not on the gray list below, the probability that it is a credible source is high. The deeper checks below matter most when something feels off, when your topic has a history of low-quality research, or when your instructor asks you to justify a source.</p>
+        <div class="gray-list">
+          <strong>Publishers that require extra scrutiny: MDPI, Frontiers, Hindawi, Bentham</strong>
+          Papers from these publishers are not automatically disqualified. They have documented quality control problems across some or many of their journals. A paper from one of them requires the checks below. New publishers enter this territory regularly as the article processing charge model expands.
+          <br><br>
+          <strong>What is an article processing charge (APC)?</strong>
+          A fee paid by the author to publish, most commonly in open access journals. The concern with gray list publishers is that because revenue increases with every accepted paper, the financial incentive favors acceptance over rejection.
+        </div>
+        <p style="margin-top:.75rem"><strong>Check 1: The dates.</strong> Look for submission, revision, and acceptance dates. A paper with no revision date between submission and acceptance in under four weeks almost certainly did not receive substantive peer review.</p>
+        <p style="margin-top:.75rem"><strong>Check 2: The publisher.</strong> Is the publisher on the gray list? If yes, continue with remaining checks.</p>
+        <p style="margin-top:.75rem"><strong>Check 3: The journal's peer review policy.</strong> Go to the journal website. Look for a specific procedural description, not marketing language like "all submissions are carefully evaluated by experts."</p>
+        <p style="margin-top:.75rem"><strong>Check 4: The editorial board.</strong> Find three names listed as editors or board members. Search each one. Do they have a faculty page at a recognizable university? Does their specialty match the journal's scope?</p>
+        <p style="margin-top:.75rem"><strong>Check 5: Retractions.</strong> Search the journal name at <a href="https://retractionwatch.com" target="_blank">retractionwatch.com</a>. A journal with a large volume of papers and no retraction record may not be policing its own work.</p>
+        <p style="margin-top:.75rem">If a paper fails two or more checks, use a different source.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--divider); font-size:.72rem; color:var(--muted2); font-family:-apple-system,sans-serif; line-height:1.7">
+    &copy; 2026 Kristin Peterson, University of Puerto Rico, Mayag&uuml;ez &nbsp;|&nbsp; CC BY-NC-ND 4.0 &nbsp;|&nbsp; Developed with AI collaboration<br>
+    <a href="https://www.uprm.edu/library" target="_blank" style="color:var(--link)">UPRM General Library</a> &nbsp;|&nbsp; library@uprm.edu &nbsp;|&nbsp; (787) 832-4040 ext. 3810
+  </div>
+
+</div><!-- end .page -->
+ <script>
+/* ============================================================
+   SearchUPRM v7 JavaScript
+
+   ARCHITECTURE
+
+   Two levels, one brief.
+
+   Level 1: one prompt, one Claude session.
+   Claude returns field terms, search string, recommended
+   database with one-sentence reason, two alternatives each
+   with a one-phrase explanation, subject heading, and one
+   orienting sentence. Brief is built from Step 1 response
+   alone. Step 2 is skipped entirely.
+
+   Level 2: two prompts, two Claude sessions.
+   Prompt 1 returns field terms, search string, recommended
+   database with reasoning, two or three alternatives each
+   with what they hold and when to use them, subject heading.
+   Prompt 2 returns load-bearing text, current debate papers,
+   numbered checklist, reading order. Full response displays
+   in brief. Step 2 is shown.
+
+   Both levels show the gap display (student words vs field
+   terms) and the database alternatives block.
+
+   Extraction uses labeled-line matching on specific labels
+   Claude is instructed to produce. No fuzzy matching.
+   If extraction finds nothing, field shows neutral placeholder.
+   Claude's full response is always available in Level 2.
+   ============================================================ */
+
+/* ============================================================
+   STATE
+   ============================================================ */
+var topic       = "";
+var fieldTerms  = "";
+var searchStr   = "";
+var dbName      = "";
+var dbReason    = "";
+var dbAlts      = [];   // array of {name, note} objects
+var subjectHead = "";
+var orientSent  = "";   // Level 1 only
+var level       = 0;    // 1 or 2, set when student chooses
+var lang        = "en";
+var fontSize    = 16;
+var briefReady  = false;
+
+/* ============================================================
+   DATABASE LIST
+   ============================================================ */
+var DBS = "APA PsycINFO, APA PsycArticles, PubMed, JSTOR, " +
+  "Engineering Village (Compendex), IEEE Xplore, ACM Digital Library, " +
+  "ACS Publications, SciFinder, Political Science Database, " +
+  "Military Database, Social Science Database, Sociology Database, " +
+  "Education Database (ERIC), Business Source Ultimate, " +
+  "Environment Complete, Earth Atmospheric and Aquatic Science Database, " +
+  "Caribbean Search, SciELO, Fuente Academica Plus, " +
+  "ProQuest One Academic, Academic Search Ultimate, Annual Reviews, " +
+  "BioOne, ScienceDirect, Biological Abstracts, Psychology Collection, " +
+  "and Criminal Justice Database";
+
+/* ============================================================
+   TRANSLATIONS
+   ============================================================ */
+var EN = {
+  prog:            ["Step 1", "Step 2", "Step 3"],
+  genBtn:          "Generate prompt",
+  startOver:       "Start over",
+  copyPrompt:      "Copy prompt",
+  copied:          "Copied",
+  savePrint:       "Save / Print",
+  save1:           "Save and continue to Step 2",
+  save1L1:         "Build my research brief",
+  save2:           "Save and continue to Step 3",
+  copyBrief:       "Copy brief to clipboard",
+  briefCopied:     "Brief copied",
+  phTopic:         "Use your own words. A question, a topic, a few phrases.",
+  phPaste:         "Paste everything Claude returned. Do not edit it.",
+  notExtracted:    "Not found in response",
+  topicLabel:      "Your topic:",
+  youSaid:         "You said",
+  fieldCallsIt:    "Field calls it",
+  darkMode:        "Dark mode",
+  lightMode:       "Light mode",
+  epStepsTitle:    "I have a topic and need help searching",
+  epStepsDesc:     "Generate a prompt, take it to Claude, come back with the response. SearchUPRM builds your research brief.",
+  epSkipTitle:     "I have search terms and need a database",
+  epSkipDesc:      "Go directly to UPRM databases with guidance on how to choose and use them.",
+  confirmClear:    "Start over? All progress will be lost.",
+  phPrompt1:       "Select your level above first.",
+  step2orient:     "Step 1 is complete. Step 2 maps the literature: which papers the conversation is organized around, where the live debate is, and what your paper must address before it can argue anything original.",
+  readyHeading:    "You are ready to search.",
+  briefTitle:      "Your research brief",
+  briefIntroL1:    "Built from your topic and one AI session. Use this to open your database. Run SearchUPRM again at Level 2 when you are writing a paper and need the full literature map.",
+  briefIntroL2:    "Built from your topic and what you found in Steps 1 and 2. Read it before you open any database. Save or print it before you close this page.",
+briefTaskNote:   "This brief is built for your current task. Run SearchUPRM again when your needs change.",
+  briefDbNote:     "The recommended database is Claude's best judgment for your topic, not the only valid choice. If your results are thin, try the alternatives listed below.",  printWarn:       "Complete the steps first, then save or print your brief.",
+  levelSelectLabel:"What do you need right now?",
+  lc1Title:        "I need a source for an assignment",
+  lc1Desc:         "Get the right database, a search string, and one sentence to orient you. One prompt, one Claude session.",
+  lc1Note:         "Best for: single-source assignments, first pass, time-limited.",
+  lc2Title:        "I am writing a paper and need to understand the field",
+  lc2Desc:         "Map the literature: load-bearing papers, current debate, what your argument must address. Two prompts, two Claude sessions.",
+  lc2Note:         "Best for: research papers, literature reviews, anything requiring multiple sources.",
+  dbAltsLabel:     "Also consider",
+  recTitle:        "What Step 1 found",
+  recKeyTerms:     "Search string",
+  recKeyDb:        "Database",
+  recKeyHead:      "Subject heading",
+  bsVocabTitle:    "Your topic",
+  bsTypedLabel:    "What you typed:",
+  bsFieldLabel:    "What the field calls it:",
+  bsGapAction:     "The gap between these two is why keyword searches fail. Use the field terms when you type into the database, not your original words.",
+  bsSearchTitle:   "How to search",
+  bsDbLabel:       "Recommended database:",
+  bsDbReasonLabel: "Why this database:",
+  bsHeadLabel:     "Subject heading:",
+  bsStringLabel:   "Search string:",
+  bsOrientTitle:   "What this topic is about in the research literature",
+  bsLbTitle:       "The load-bearing text",
+  bsDebateTitle:   "The current debate and what your paper must address",
+  bsChecklistTitle:"What your paper must address before it can make an original argument",
+  bsChecklistNote: "Work through this list before you draft.",
+  bsOneGoodTitle:  "When you find one good article",
+  bsOneGoodAction: "Stop searching and start navigating. Click the subject headings on that record to find related papers. Read the reference list. Use Semantic Scholar to trace forward citations. Paste it into Research Rabbit to see the network. One good article is a door, not an endpoint.",
+  bsAccessTitle:   "Keep an access record",
+  bsAccessBody:    "For each source you use, note where you found the full text (database name, ILL, author email, PubMed Central) and the date you accessed it.",
+  prompt1Lbl:      "Prompt -- copy this into Claude",
+  prompt2Lbl:      "Second and final prompt -- copy this into Claude or Consensus",
+  paste1Lbl:       "Paste Claude's full response here",
+  return1Head:     "When you have read the response, copy it and return here.",
+  return1Body:     "To copy on a computer: press Ctrl+A then Ctrl+C. On a phone or tablet: tap and hold anywhere in the response, tap Select All, tap Copy. Then paste everything into the box below.",
+  aipath1Summary:  "Use AI to find your search terms"
+};
+
+var ES = {
+  prog:            ["Paso 1", "Paso 2", "Paso 3"],
+  genBtn:          "Generar prompt",
+  startOver:       "Empezar de nuevo",
+  copyPrompt:      "Copiar prompt",
+  copied:          "Copiado",
+  savePrint:       "Guardar / Imprimir",
+  save1:           "Guardar y continuar al Paso 2",
+  save1L1:         "Construir mi resumen de investigación",
+  save2:           "Guardar y continuar al Paso 3",
+  copyBrief:       "Copiar resumen al portapapeles",
+  briefCopied:     "Resumen copiado",
+  phTopic:         "Usa tus propias palabras. Una pregunta, un tema, algunas frases.",
+  phPaste:         "Pega todo lo que devolvió Claude. No lo edites.",
+  notExtracted:    "No encontrado en la respuesta",
+  topicLabel:      "Tu tema:",
+  youSaid:         "Dijiste",
+  fieldCallsIt:    "El campo lo llama",
+  darkMode:        "Modo oscuro",
+  lightMode:       "Modo claro",
+  epStepsTitle:    "Tengo un tema y necesito ayuda para buscar",
+  epStepsDesc:     "Genera un prompt, llévalo a Claude, regresa con la respuesta. SearchUPRM construye tu resumen.",
+  epSkipTitle:     "Tengo términos de búsqueda y necesito una base de datos",
+  epSkipDesc:      "Ve directamente a las bases de datos de UPRM con orientación sobre cómo elegirlas.",
+  confirmClear:    "¿Empezar de nuevo? Se perderá todo el progreso.",
+  phPrompt1:       "Selecciona tu nivel arriba primero.",
+  step2orient:     "El Paso 1 está completo. El Paso 2 mapea la literatura: qué artículos organizan la conversación, dónde está el debate activo, y qué debe abordar tu artículo antes de poder argumentar algo original.",
+  readyHeading:    "Estás listo para buscar.",
+  briefTitle:      "Tu resumen de investigación",
+  briefIntroL1:    "Construido a partir de tu tema y una sesión de IA. Úsalo para abrir tu base de datos. Ejecuta SearchUPRM de nuevo en el Nivel 2 cuando estés escribiendo un artículo y necesites el mapa completo de la literatura.",
+  briefIntroL2:    "Construido a partir de tu tema y lo que encontraste en los Pasos 1 y 2. Léelo antes de abrir cualquier base de datos. Guárdalo o imprímelo antes de cerrar esta página.",
+  briefTaskNote:   "Este resumen está construido para tu tarea actual. Ejecuta SearchUPRM de nuevo cuando tus necesidades cambien.",
+  briefDbNote:     "La base de datos recomendada es el mejor criterio de Claude para tu tema, no la única opción válida. Si los resultados son escasos, prueba las alternativas que se indican abajo.",
+  printWarn:       "Completa los pasos primero, luego guarda o imprime tu resumen.",
+  levelSelectLabel:"¿Qué necesitas ahora mismo?",
+  lc1Title:        "Necesito una fuente para una tarea",
+  lc1Desc:         "Obtén la base de datos correcta, una cadena de búsqueda y una oración para orientarte. Un prompt, una sesión de Claude.",
+  lc1Note:         "Mejor para: tareas de una sola fuente, primera búsqueda, tiempo limitado.",
+  lc2Title:        "Estoy escribiendo un artículo y necesito entender el campo",
+  lc2Desc:         "Mapea la literatura: artículos fundamentales, debate actual, qué debe abordar tu argumento. Dos prompts, dos sesiones de Claude.",
+  lc2Note:         "Mejor para: artículos de investigación, revisiones de literatura, tareas que requieren múltiples fuentes.",
+  dbAltsLabel:     "También considera",
+  recTitle:        "Lo que encontró el Paso 1",
+  recKeyTerms:     "Cadena de búsqueda",
+  recKeyDb:        "Base de datos",
+  recKeyHead:      "Encabezado de materia",
+  bsVocabTitle:    "Tu tema",
+  bsTypedLabel:    "Lo que escribiste:",
+  bsFieldLabel:    "El campo lo llama:",
+  bsGapAction:     "La diferencia entre estos dos es por qué fallan las búsquedas de palabras clave. Usa los términos del campo cuando escribas en la base de datos, no tus palabras originales.",
+  bsSearchTitle:   "Cómo buscar",
+  bsDbLabel:       "Base de datos recomendada:",
+  bsDbReasonLabel: "Por qué esta base de datos:",
+  bsHeadLabel:     "Encabezado de materia:",
+  bsStringLabel:   "Cadena de búsqueda:",
+  bsOrientTitle:   "De qué trata este tema en la literatura de investigación",
+  bsLbTitle:       "El texto estructural",
+  bsDebateTitle:   "El debate actual y lo que tu artículo debe abordar",
+  bsChecklistTitle:"Lo que tu artículo debe abordar antes de poder hacer un argumento original",
+  bsChecklistNote: "Trabaja esta lista antes de redactar.",
+  bsOneGoodTitle:  "Cuando encuentres un buen artículo",
+  bsOneGoodAction: "Deja de buscar y empieza a navegar. Haz clic en los encabezados de materia de ese registro para encontrar artículos relacionados. Lee la lista de referencias. Usa Semantic Scholar para rastrear citas hacia adelante. Pégalo en Research Rabbit para ver la red. Un buen artículo es una puerta, no un punto final.",
+  bsAccessTitle:   "Mantén un registro de acceso",
+  bsAccessBody:    "Para cada fuente que uses, anota dónde encontraste el texto completo (nombre de la base de datos, ILL, correo del autor, PubMed Central) y la fecha de acceso.",
+  prompt1Lbl:      "Prompt -- cópialo en Claude",
+  prompt2Lbl:      "Segundo y último prompt -- cópialo en Claude o Consensus",
+  paste1Lbl:       "Pega aquí la respuesta completa de Claude",
+  return1Head:     "Cuando hayas leído la respuesta, cópiala y regresa aquí.",
+  return1Body:     "Para copiar en computadora: Ctrl+A luego Ctrl+C. En teléfono o tableta: mantén presionado en la respuesta, Seleccionar todo, Copiar. Luego pega todo en el cuadro de abajo.",
+  aipath1Summary:  "Usa IA para encontrar tus términos de búsqueda"
+};
+
+function tx(key) {
+  return (lang === "es" ? ES : EN)[key] || EN[key] || "";
+}
+
+/* ============================================================
+   UTILITY: HTML escape
+   ============================================================ */
+function esc(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/* ============================================================
+   UTILITY: set a field value, show placeholder if empty
+   ============================================================ */
+function setField(id, val) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  if (val && val.trim().length > 2) {
+    el.textContent = val.trim();
+  } else {
+    el.innerHTML = "<span class='empty-val'>" + tx("notExtracted") + "</span>";
+  }
+}
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+function setProgress(n) {
+  [1, 2, 3].forEach(function(i) {
+    var el = document.getElementById("prog" + i);
+    el.classList.remove("active", "done");
+    if (i < n)        el.classList.add("done");
+    else if (i === n) el.classList.add("active");
+  });
+}
+
+/* ============================================================
+   TOPIC BANNERS
+   ============================================================ */
+function showBanners(val) {
+  ["banner1", "banner2", "banner3"].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = "flex";
+    var sp = el.querySelector(".tval");
+    if (sp) sp.textContent = val;
+  });
+}
+
+/* ============================================================
+   GAP DISPLAY
+   ============================================================ */
+function showGap(yours, field) {
+  var gd = document.getElementById("gap-display");
+  if (gd) gd.style.display = "block";
+  var yv = document.getElementById("gap-yours-val");
+  var fv = document.getElementById("gap-field-val");
+  if (yv) yv.textContent = yours || tx("notExtracted");
+  if (fv) fv.textContent = (field && field.length > 2) ? field : tx("notExtracted");
+  setField("b-originalwords", yours);
+  setField("b-fieldterms", field);
+}
+
+/* ============================================================
+   PATH SELECTOR
+   ============================================================ */
+function selectPath(path) {
+  document.getElementById("card-steps").classList.toggle("selected", path === "steps");
+  document.getElementById("card-skip").classList.toggle("selected",  path === "skip");
+  document.getElementById("steps-path").style.display = path === "steps" ? "block" : "none";
+  document.getElementById("skip-path").style.display  = path === "skip"  ? "block" : "none";
+}
+
+/* ============================================================
+   LEVEL SELECTOR
+   Called when student clicks a level card.
+   Shows the prompt section, sets the prompt for chosen level.
+   ============================================================ */
+function selectLevel(n) {
+  level = n;
+
+  document.getElementById("card-l1").classList.toggle("selected", n === 1);
+  document.getElementById("card-l2").classList.toggle("selected", n === 2);
+
+  // Show prompt section
+  document.getElementById("p1section").style.display = "block";
+  document.getElementById("aipath1").setAttribute("open", "");
+
+  // Set prompt content for chosen level
+  var prompt = n === 1 ? p1L1(topic) : p1L2(topic);
+  document.getElementById("p1box").textContent = prompt;
+  document.getElementById("copy1btn").disabled = false;
+  document.getElementById("return1").style.display = "block";
+  document.getElementById("paste1section").style.display = "block";
+
+  // Update save button label
+  document.getElementById("parse1btn").textContent =
+    n === 1 ? tx("save1L1") : tx("save1");
+
+  setTimeout(function() {
+    document.getElementById("p1box").scrollIntoView(
+      { behavior: "smooth", block: "nearest" }
+    );
+  }, 80);
+}
+
+/* ============================================================
+   INFO PANEL TOGGLE
+   ============================================================ */
+function toggleInfo(id) {
+  var el = document.getElementById(id);
+  if (el) el.classList.toggle("open");
+}
+
+/* ============================================================
+   LANGUAGE APPLICATION
+   ============================================================ */
+function applyLang() {
+  var T = lang === "es" ? ES : EN;
+
+  // Toolbar buttons
+  document.getElementById("genbtn").textContent       = T.genBtn;
+  document.getElementById("clearbtn").textContent     = T.startOver;
+  document.getElementById("copy1btn").textContent     = T.copyPrompt;
+  document.getElementById("copy2btn").textContent     = T.copyPrompt;
+  document.getElementById("printBtn").textContent     = T.savePrint;
+  document.getElementById("parse1btn").textContent    =
+    level === 1 ? T.save1L1 : T.save1;
+  document.getElementById("parse2btn").textContent    = T.save2;
+  document.getElementById("copyBriefBtn").textContent = T.copyBrief;
+  document.getElementById("printBriefBtn").textContent = T.savePrint;
+
+  // Placeholders
+  document.getElementById("tin").placeholder     = T.phTopic;
+  document.getElementById("result1").placeholder = T.phPaste;
+  document.getElementById("result2").placeholder = T.phPaste;
+
+  // Language button
+  document.getElementById("langBtn").textContent =
+    lang === "es" ? "English" : "Español";
+
+  // Language notes
+  document.getElementById("lang-note-en").style.display =
+    lang === "es" ? "none" : "block";
+  document.getElementById("lang-note-es").style.display =
+    lang === "es" ? "block" : "none";
+
+  // Theme button
+  var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.getElementById("themeBtn").textContent =
+    isDark ? T.lightMode : T.darkMode;
+
+  // Progress bar
+  T.prog.forEach(function(label, i) {
+    document.getElementById("prog" + (i + 1)).textContent = label;
+  });
+
+  // Entry cards
+  document.getElementById("ep-steps-title").textContent = T.epStepsTitle;
+  document.getElementById("ep-steps-desc").textContent  = T.epStepsDesc;
+  document.getElementById("ep-skip-title").textContent  = T.epSkipTitle;
+  document.getElementById("ep-skip-desc").textContent   = T.epSkipDesc;
+
+  // Level selector
+  document.getElementById("level-select-label").textContent = T.levelSelectLabel;
+  document.getElementById("lc1-title").textContent = T.lc1Title;
+  document.getElementById("lc1-desc").textContent  = T.lc1Desc;
+  document.getElementById("lc1-note").textContent  = T.lc1Note;
+  document.getElementById("lc2-title").textContent = T.lc2Title;
+  document.getElementById("lc2-desc").textContent  = T.lc2Desc;
+  document.getElementById("lc2-note").textContent  = T.lc2Note;
+
+  // Topic banner labels
+  ["banner1-label", "banner2-label", "banner3-label"].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = T.topicLabel + " ";
+  });
+
+  // Step 2 orient
+  var so = document.getElementById("step2-orient");
+  if (so) so.textContent = T.step2orient;
+
+  // Gap labels
+  var yl = document.getElementById("gap-label-yours");
+  var fl = document.getElementById("gap-label-field");
+  if (yl) yl.textContent = T.youSaid;
+  if (fl) fl.textContent = T.fieldCallsIt;
+
+  // Record labels
+  var rt = document.getElementById("rec-title");
+  if (rt) rt.textContent = T.recTitle;
+  var rkt = document.getElementById("rec-key-terms");
+  if (rkt) rkt.textContent = T.recKeyTerms;
+  var rkd = document.getElementById("rec-key-db");
+  if (rkd) rkd.textContent = T.recKeyDb;
+  var rkh = document.getElementById("rec-key-head");
+  if (rkh) rkh.textContent = T.recKeyHead;
+
+  // Brief labels
+  var els = {
+    "bs-vocab-title":    T.bsVocabTitle,
+    "bs-typed-label":    T.bsTypedLabel,
+    "bs-field-label":    T.bsFieldLabel,
+    "bs-gap-action":     T.bsGapAction,
+    "bs-search-title":   T.bsSearchTitle,
+    "bs-db-label":       T.bsDbLabel,
+    "bs-db-reason-label":T.bsDbReasonLabel,
+    "bs-head-label":     T.bsHeadLabel,
+    "bs-string-label":   T.bsStringLabel,
+    "bs-orient-title":   T.bsOrientTitle,
+    "bs-lb-title":       T.bsLbTitle,
+    "bs-debate-title":   T.bsDebateTitle,
+    "bs-checklist-title":T.bsChecklistTitle,
+    "bs-checklist-note": T.bsChecklistNote,
+    "bs-onegood-title":  T.bsOneGoodTitle,
+    "bs-onegood-action": T.bsOneGoodAction,
+    "bs-access-title":   T.bsAccessTitle,
+    "bs-access-body":    T.bsAccessBody,
+    "db-alts-label":     T.dbAltsLabel,
+    "brief-task-note":   T.briefTaskNote,
+    "brief-db-note":     T.briefDbNote,
+    "prompt1-lbl":       T.prompt1Lbl,
+    "prompt2-lbl":       T.prompt2Lbl,
+    "paste1-lbl":        T.paste1Lbl,
+    "return1-head":      T.return1Head,
+    "return1-body":      T.return1Body
+  };
+  Object.keys(els).forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = els[id];
+  });
+
+  // Prompt placeholder if no topic yet
+  if (!topic) {
+    document.getElementById("p1box").innerHTML =
+      "<span class='ph'>" + esc(T.phPrompt1) + "</span>";
+  }
+
+  // Regenerate prompts in new language if topic and level set
+  if (topic && level) {
+    document.getElementById("p1box").textContent =
+      level === 1 ? p1L1(topic) : p1L2(topic);
+    if (document.getElementById("step2section").style.display !== "none") {
+      document.getElementById("p2box").textContent = p2(topic, searchStr);
+    }
+  }
+}
+
+/* ============================================================
+   SESSION PERSISTENCE
+   ============================================================ */
+function saveSession() {
+  try {
+    localStorage.setItem("suprm_v7_topic", topic);
+    localStorage.setItem("suprm_v7_lang",  lang);
+    localStorage.setItem("suprm_v7_level", String(level));
+  } catch(e) {}
+}
+
+function loadSession() {
+  try {
+    var t = localStorage.getItem("suprm_v7_topic");
+    var l = localStorage.getItem("suprm_v7_lang");
+    var lv = parseInt(localStorage.getItem("suprm_v7_level") || "0", 10);
+    if (l) lang = l;
+    if (t && t.length > 0) {
+      topic = t;
+      document.getElementById("tin").value = t;
+      document.getElementById("level-select").style.display = "block";
+      showBanners(t);
+      setProgress(1);
+      if (lv === 1 || lv === 2) {
+        level = lv;
+        document.getElementById("card-l" + lv).classList.add("selected");
+        document.getElementById("p1section").style.display = "block";
+        document.getElementById("p1box").textContent =
+          lv === 1 ? p1L1(t) : p1L2(t);
+        document.getElementById("copy1btn").disabled = false;
+        document.getElementById("return1").style.display = "block";
+        document.getElementById("paste1section").style.display = "block";
+        document.getElementById("aipath1").setAttribute("open", "");
+        document.getElementById("parse1btn").textContent =
+          lv === 1 ? tx("save1L1") : tx("save1");
+      }
+    }
+  } catch(e) {}
+}
+
+/* ============================================================
+   EXTRACTION: labeled line matching
+
+   Claude is instructed to end responses with specific labeled
+   lines. extractLabeled() finds the first line containing the
+   label and returns everything after the colon.
+   Strips markdown bold/italic/code wrappers.
+   Falls back to next line if value is on the line below.
+   ============================================================ */
+function extractLabeled(text, label) {
+  var lines = text.split("\n");
+  var lower = label.toLowerCase();
+  for (var i = 0; i < lines.length; i++) {
+    var ll = lines[i].toLowerCase();
+    if (ll.indexOf(lower) !== -1 && lines[i].indexOf(":") !== -1) {
+      var val = lines[i].substring(lines[i].indexOf(":") + 1).trim();
+      val = val.replace(/^\*+|\*+$/g, "")
+               .replace(/^_+|_+$/g, "")
+               .replace(/^`+|`+$/g, "")
+               .trim();
+      if (val.length > 2) return val;
+      if (i + 1 < lines.length) {
+        var nxt = lines[i + 1].trim()
+          .replace(/^\*+|\*+$/g, "")
+          .replace(/^`+|`+$/g, "")
+          .trim();
+        if (nxt.length > 2) return nxt;
+      }
+    }
+  }
+  return "";
+}
+
+/* ============================================================
+   EXTRACTION: next non-empty line after a label
+   Used when Claude puts value on the line after the label
+   with no colon on the label line.
+   ============================================================ */
+function extractNextLine(text, label) {
+  var lines = text.split("\n");
+  var lower = label.toLowerCase();
+  for (var i = 0; i < lines.length; i++) {
+    if (lines[i].toLowerCase().indexOf(lower) !== -1) {
+      for (var j = i + 1; j < Math.min(i + 4, lines.length); j++) {
+        var nxt = lines[j].trim()
+          .replace(/^\*+|\*+$/g, "")
+          .replace(/^`+|`+$/g, "")
+          .trim();
+        if (nxt.length > 10) return nxt;
+      }
+    }
+  }
+  return "";
+}
+
+/* ============================================================
+   EXTRACTION: load-bearing citation
+   Scans forward from the LOAD-BEARING TEXT header looking
+   for a line that resembles a citation: contains a 4-digit
+   year in parentheses and either a DOI, a journal name
+   marker, or an italicized title marker.
+   Falls back to extractNextLine result if nothing found.
+   ============================================================ */
+function extractLoadBearing(text) {
+  var lines = text.split("\n");
+  var inSection = false;
+
+  for (var i = 0; i < lines.length; i++) {
+    var ll = lines[i].toLowerCase();
+
+    // Detect section header
+    if (ll.indexOf("load-bearing text") !== -1 ||
+        ll.indexOf("texto estructural") !== -1) {
+      inSection = true;
+      continue;
+    }
+
+    // Stop at next numbered section header
+    if (inSection && /^\*{0,2}[2-9]\./.test(lines[i].trim())) {
+      break;
+    }
+
+    if (!inSection) continue;
+
+    var l = lines[i].trim()
+      .replace(/^\*+|\*+$/g, "")
+      .trim();
+
+    if (l.length < 10) continue;
+
+    // A citation line contains a 4-digit year in parens
+    // and at least one of: doi, italics marker, journal comma
+    var hasYear    = /\(\d{4}\)/.test(l);
+    var hasDoi     = /doi\.org|https?:\/\//.test(l.toLowerCase());
+    var hasItalics = /\*[^*]+\*/.test(l);
+    var hasJournal = /,\s*\d+\(/.test(l);
+
+    if (hasYear && (hasDoi || hasItalics || hasJournal)) {
+      return l;
+    }
+  }
+
+  // Fallback: first non-empty line after header
+  return extractNextLine(text, "load-bearing text") ||
+         extractNextLine(text, "texto estructural");
+}
+/* ============================================================
+   EXTRACTION: database alternatives
+
+   Level 1: Claude produces one line:
+   ALSO CONSIDER: [db1] for [phrase]; [db2] for [phrase]
+   We split on semicolons, then split each on " for ".
+
+   Level 2: Claude produces labeled blocks:
+   ALTERNATIVE 1: [name]
+   WHY NOT FIRST: [sentence]
+   WHAT IT HOLDS: [sentence]
+   (repeated for alternatives 2 and 3)
+   We collect these into {name, note} objects where note
+   combines both sentences.
+   ============================================================ */
+function extractAltsL1(text) {
+  var raw = extractLabeled(text, "ALSO CONSIDER") ||
+            extractLabeled(text, "TAMBIÉN CONSIDERA");
+  if (!raw || raw.length < 3) return [];
+  var parts = raw.split(";");
+  var alts = [];
+  parts.forEach(function(p) {
+    p = p.trim();
+    if (!p) return;
+    var idx = p.toLowerCase().indexOf(" for ");
+    var idxEs = p.toLowerCase().indexOf(" para ");
+    var splitIdx = idx !== -1 ? idx : idxEs;
+    if (splitIdx !== -1) {
+      alts.push({
+        name: p.substring(0, splitIdx).trim(),
+        note: p.substring(splitIdx + 5).trim()
+      });
+    } else {
+      alts.push({ name: p, note: "" });
+    }
+  });
+  return alts.filter(function(a) { return a.name.length > 1; });
+}
+
+function extractAltsL2(text) {
+  var alts = [];
+  var lines = text.split("\n");
+  for (var i = 0; i < lines.length; i++) {
+    var ll = lines[i].toLowerCase();
+    var isAlt = (
+      /alternative\s+[123]/.test(ll) ||
+      /alternativa\s+[123]/.test(ll)
+    ) && lines[i].indexOf(":") !== -1;
+    if (!isAlt) continue;
+    var name = lines[i].substring(lines[i].indexOf(":") + 1).trim()
+      .replace(/^\*+|\*+$/g, "").trim();
+    if (name.length < 2) continue;
+    var whyNot = "";
+    var holds  = "";
+    for (var j = i + 1; j < Math.min(i + 9, lines.length); j++) {
+      var jl = lines[j].toLowerCase();
+      if (/alternative\s+[123]/.test(jl) || /alternativa\s+[123]/.test(jl)) break;
+      if (
+        (jl.indexOf("why not first") !== -1 || jl.indexOf("por qué no primero") !== -1 || jl.indexOf("por que no primero") !== -1) &&
+        lines[j].indexOf(":") !== -1
+      ) {
+        whyNot = lines[j].substring(lines[j].indexOf(":") + 1).trim()
+          .replace(/^\*+|\*+$/g, "").trim();
+      }
+      if (
+        (jl.indexOf("what it holds") !== -1 || jl.indexOf("qué contiene") !== -1 || jl.indexOf("que contiene") !== -1) &&
+        lines[j].indexOf(":") !== -1
+      ) {
+        holds = lines[j].substring(lines[j].indexOf(":") + 1).trim()
+          .replace(/^\*+|\*+$/g, "").trim();
+      }
+    }
+    var note = [whyNot, holds].filter(Boolean).join(" ");
+    alts.push({ name: name, note: note });
+    if (alts.length >= 3) break;
+  }
+  return alts;
+}
+
+/* ============================================================
+   EXTRACTION: Boolean search string fallback
+   ============================================================ */
+function extractSearchString(text) {
+  var lines = text.split("\n");
+  for (var i = 0; i < lines.length; i++) {
+    var l = lines[i];
+    if (/\bAND\b|\bOR\b/.test(l) && l.trim().length > 5) {
+      return l.replace(/^[-*\s]+/, "").trim();
+    }
+  }
+  return "";
+}
+
+/* ============================================================
+   EXTRACTION: numbered checklist
+   ============================================================ */
+function extractChecklist(text) {
+  var items = [];
+  var lines = text.split("\n");
+  var stopWords = [
+    "reading order",
+    "orden de lectura",
+    "4. reading",
+    "4. orden"
+  ];
+  for (var i = 0; i < lines.length; i++) {
+    var l = lines[i].trim();
+    var ll = l.toLowerCase();
+    var stop = false;
+    for (var s = 0; s < stopWords.length; s++) {
+      if (ll.indexOf(stopWords[s]) !== -1) { stop = true; break; }
+    }
+    if (stop) break;
+    if (/^[0-9]+[\.\)]\s+/.test(l)) {
+      var clean = l.replace(/^[0-9]+[\.\)]\s+/, "")
+                   .replace(/^\*+|\*+$/g, "")
+                   .trim();
+      if (clean.length > 10) items.push(clean);
+    }
+    if (items.length >= 8) break;
+  }
+  return items;
+}
+/* ============================================================
+   RENDER DATABASE ALTERNATIVES
+   Builds the db-alts-items div from the alts array.
+   ============================================================ */
+function renderAlts(alts) {
+  var block = document.getElementById("db-alts-block");
+  var container = document.getElementById("db-alts-items");
+  if (!alts || alts.length === 0) {
+    block.style.display = "none";
+    return;
+  }
+  container.innerHTML = "";
+  alts.forEach(function(alt) {
+    var div = document.createElement("div");
+    div.className = "db-alt-item";
+    var strong = document.createElement("strong");
+    strong.textContent = alt.name;
+    div.appendChild(strong);
+    if (alt.note && alt.note.length > 2) {
+      var span = document.createElement("span");
+      span.className = "db-alt-why";
+      span.textContent = (level === 1 ? "Adds: " : "When to use instead: ") + alt.note;
+      div.appendChild(span);
+    }
+    container.appendChild(div);
+  });
+  block.style.display = "block";
+}
+
+/* ============================================================
+   COPY BUTTON HELPER
+   ============================================================ */
+function copyText(text, btn, confirmText, resetText) {
+  navigator.clipboard.writeText(text).then(function() {
+    btn.textContent = confirmText;
+    btn.classList.add("copied");
+    setTimeout(function() {
+      btn.textContent = resetText;
+      btn.classList.remove("copied");
+    }, 2000);
+  }).catch(function() {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch(e) {}
+    document.body.removeChild(ta);
+    btn.textContent = confirmText;
+    btn.classList.add("copied");
+    setTimeout(function() {
+      btn.textContent = resetText;
+      btn.classList.remove("copied");
+    }, 2000);
+  });
+}
+
+/* ============================================================
+   PROMPT 1 LEVEL 1: vocabulary, database, string, orienting sentence
+
+   Claude is instructed to end with exactly these labeled lines:
+   FIELD TERMS: [value]
+   SEARCH STRING: [value]
+   RECOMMENDED DATABASE: [name] because [one sentence].
+   ALSO CONSIDER: [db1] for [one phrase]; [db2] for [one phrase].
+   SUBJECT HEADING: [term]
+   ORIENTING SENTENCE: [one sentence on what this topic is about
+   in the research literature]
+   ============================================================ */
+function p1L1(t) {
+  if (lang === "es") {
+    return "Estoy investigando el siguiente tema para una tarea:\n\n\"" + t + "\"\n\n" +
+      "1. Dime cómo se llama este tema en la literatura de investigación. " +
+      "Dame los términos precisos que usan los investigadores, y explica brevemente " +
+      "por qué difieren de mis palabras originales.\n\n" +
+      "2. Dame una cadena de búsqueda booleana corta de no más de dos grupos de conceptos. " +
+      "Usa AND entre grupos y OR entre sinónimos dentro de un grupo.\n\n" +
+      "3. De esta lista de bases de datos disponibles en UPRM, " +
+      "recomienda la mejor para este tema en una oración: " + DBS + "\n\n" +
+      "4. Nombra dos bases de datos alternativas de esa misma lista " +
+      "y di en una frase corta qué aportaría cada una que la primera no tiene.\n\n" +
+      "5. Nombra el encabezado de materia o término de vocabulario controlado " +
+      "más apropiado para buscar este tema en esa base de datos.\n\n" +
+      "6. Escribe una oración que me oriente sobre de qué trata este tema " +
+      "en la literatura de investigación.\n\n" +
+      "Termina tu respuesta con exactamente estas líneas, sin texto adicional después:\n" +
+      "TÉRMINOS DEL CAMPO: [escribe los términos aquí]\n" +
+      "CADENA DE BÚSQUEDA: [escribe la cadena aquí]\n" +
+      "BASE DE DATOS RECOMENDADA: [nombre] porque [una oración].\n" +
+      "TAMBIÉN CONSIDERA: [base 1] para [una frase]; [base 2] para [una frase].\n" +
+      "ENCABEZADO DE MATERIA: [el término]\n" +
+      "ORACIÓN ORIENTADORA: [una oración]";
+  }
+  return "I am researching the following topic for an assignment:\n\n\"" + t + "\"\n\n" +
+    "1. Tell me what this topic is called in the research literature. " +
+    "Give me the precise terms researchers use, and explain briefly why they differ " +
+    "from my original words.\n\n" +
+    "2. Give me a short Boolean search string of no more than two concept groups. " +
+    "Use AND between concept groups and OR between synonyms within a group.\n\n" +
+    "3. From this list of databases available at UPRM, " +
+    "recommend the single best one for this topic and explain in one sentence why: " + DBS + "\n\n" +
+    "4. Name two alternative databases from that same list and say in one short phrase " +
+    "what each would add that the first choice does not cover.\n\n" +
+    "5. Name the most appropriate subject heading or controlled vocabulary term " +
+    "for searching this topic in the recommended database.\n\n" +
+    "6. Write one sentence that orients me on what this topic is about " +
+    "in the research literature.\n\n" +
+    "End your response with exactly these lines, with no additional text after them:\n" +
+    "FIELD TERMS: [write the terms here]\n" +
+    "SEARCH STRING: [write the string here]\n" +
+    "RECOMMENDED DATABASE: [name] because [one sentence].\n" +
+    "ALSO CONSIDER: [database 1] for [one phrase]; [database 2] for [one phrase].\n" +
+    "SUBJECT HEADING: [the term]\n" +
+    "ORIENTING SENTENCE: [one sentence]";
+}
+
+/* ============================================================
+   PROMPT 1 LEVEL 2: vocabulary, database with reasoning,
+   alternatives with depth, string, subject heading.
+
+   Claude is instructed to end with:
+   FIELD TERMS: [value]
+   SEARCH STRING: [value]
+   RECOMMENDED DATABASE: [name] because [reasoning].
+   ALTERNATIVE 1: [name]
+   WHY NOT FIRST: [sentence]
+   WHAT IT HOLDS: [sentence on what it covers that recommended does not]
+   ALTERNATIVE 2: [name]
+   WHY NOT FIRST: [sentence]
+   WHAT IT HOLDS: [sentence]
+   SUBJECT HEADING: [term]
+   ============================================================ */
+function p1L2(t) {
+  if (lang === "es") {
+    return "Estoy construyendo una estrategia de investigación sobre:\n\n\"" + t + "\"\n\n" +
+      "1. Dime cómo se llama este tema en la literatura de investigación. " +
+      "Dame los términos precisos que usan los investigadores, y explica brevemente " +
+      "por qué difieren de mis palabras originales. Cuando campos diferentes nombran " +
+      "el mismo fenómeno de forma distinta, explica por qué.\n\n" +
+      "2. Dime qué campos académicos tienen interés en este tema y qué enfatiza cada uno. " +
+      "Nombra la tensión clave entre ellos en una oración.\n\n" +
+      "3. Dame una cadena de búsqueda booleana corta de no más de dos grupos de conceptos. " +
+      "Usa AND entre grupos y OR entre sinónimos dentro de un grupo.\n\n" +
+      "4. De esta lista de bases de datos disponibles en UPRM, " +
+      "recomienda la mejor para este tema y explica en dos o tres oraciones por qué es " +
+      "la elección correcta para este tema específico: " + DBS + "\n\n" +
+      "5. Nombra dos o tres bases de datos alternativas de esa misma lista. " +
+      "Para cada una: una oración sobre por qué no fue la primera elección, y una oración " +
+      "sobre qué contiene que la base de datos recomendada no tiene. " +
+      "Sé específico sobre qué tipo de estudiante o pregunta estaría mejor servido yendo allí.\n\n" +
+      "6. Nombra el encabezado de materia o término de vocabulario controlado " +
+      "más apropiado para buscar este tema en la base de datos recomendada.\n\n" +
+      "Termina tu respuesta con exactamente estas líneas, sin texto adicional después:\n" +
+      "TÉRMINOS DEL CAMPO: [escribe los términos aquí]\n" +
+      "CADENA DE BÚSQUEDA: [escribe la cadena aquí]\n" +
+      "BASE DE DATOS RECOMENDADA: [nombre] porque [razonamiento].\n" +
+      "ALTERNATIVA 1: [nombre]\n" +
+      "POR QUÉ NO PRIMERO: [oración]\n" +
+      "QUÉ CONTIENE: [oración]\n" +
+      "ALTERNATIVA 2: [nombre]\n" +
+      "POR QUÉ NO PRIMERO: [oración]\n" +
+      "QUÉ CONTIENE: [oración]\n" +
+      "ENCABEZADO DE MATERIA: [el término]";
+  }
+  return "I am building a research strategy on this topic:\n\n\"" + t + "\"\n\n" +
+    "1. Tell me what this topic is called in the research literature. " +
+    "Give me the precise terms researchers use, and explain briefly why they differ " +
+    "from my original words. Where different fields name the same phenomenon differently, " +
+    "explain why.\n\n" +
+    "2. Tell me which academic fields have a stake in this topic and what each one emphasizes. " +
+    "Name the key tension between them in one sentence.\n\n" +
+    "3. Give me a short Boolean search string of no more than two concept groups. " +
+    "Use AND between concept groups and OR between synonyms within a group.\n\n" +
+    "4. From this list of databases available at UPRM, recommend the single best one " +
+    "for this topic and explain in two to three sentences why it is the right choice " +
+    "for this specific topic: " + DBS + "\n\n" +
+    "5. Name two or three alternative databases from that same list. " +
+    "For each: one sentence on why it was not the first choice, and one sentence on " +
+    "what it holds that the recommended database does not. Be specific about what kind " +
+    "of student or question would be better served by going there instead.\n\n" +
+    "6. Name the most appropriate subject heading or controlled vocabulary term " +
+    "for searching this topic in the recommended database.\n\n" +
+    "End your response with exactly these lines, with no additional text after them:\n" +
+    "FIELD TERMS: [write the terms here]\n" +
+    "SEARCH STRING: [write the string here]\n" +
+    "RECOMMENDED DATABASE: [name] because [reasoning].\n" +
+    "ALTERNATIVE 1: [name]\n" +
+    "WHY NOT FIRST: [sentence]\n" +
+    "WHAT IT HOLDS: [sentence]\n" +
+    "ALTERNATIVE 2: [name]\n" +
+    "WHY NOT FIRST: [sentence]\n" +
+    "WHAT IT HOLDS: [sentence]\n" +
+    "SUBJECT HEADING: [the term]";
+}
+
+/* ============================================================
+   PROMPT 2: LITERATURE MAP (Level 2 only)
+   ============================================================ */
+function p2(t, str) {
+  var strline = str && str.length > 2
+    ? "\n\nThe search string from Step 1 was: " + str +
+      ". Confirm it or refine it based on what you know about the literature."
+    : "";
+
+  if (lang === "es") {
+    return "Estoy construyendo una estrategia de investigación sobre:\n\n\"" + t + "\"\n\n" +
+      "Tengo mis términos de búsqueda. Ahora necesito el mapa de la literatura. " +
+      "Responde en secciones cortas y etiquetadas.\n\n" +
+      "1. TEXTO ESTRUCTURAL: Nombra el artículo más importante para encontrar primero. " +
+      "Explica en una oración por qué estructura toda la conversación. " +
+      "Da la cita completa en formato APA.\n\n" +
+      "2. DEBATE ACTUAL: Nombra dos o tres artículos que representen " +
+      "dónde está el debate ahora en 2026. Para cada uno: una oración sobre " +
+      "qué posición defiende en la conversación. Da citas completas en APA.\n\n" +
+      "3. LO QUE EL ARTÍCULO DEBE ABORDAR: Lista numerada. " +
+      "¿Qué tendría que establecer un artículo sobre este tema antes de poder " +
+      "hacer un argumento original? Un punto por línea. Sé específico.\n\n" +
+      "4. ORDEN DE LECTURA: ¿En qué orden deben leerse estos artículos? " +
+      "Una oración por artículo explicando por qué ese orden tiene sentido." +
+      strline;
+  }
+  return "I am building a research strategy on this topic:\n\n\"" + t + "\"\n\n" +
+    "I have my search terms. Now I need the literature map. " +
+    "Respond in short labeled sections.\n\n" +
+    "1. LOAD-BEARING TEXT: Name the single most important paper to find first. " +
+    "Explain in one sentence why it structures the entire conversation. " +
+    "Give the full citation in APA format.\n\n" +
+    "2. CURRENT DEBATE: Name two or three papers that best represent " +
+    "where the debate stands now in 2026. For each: one sentence on " +
+    "what position it defends in the conversation. Give full APA citations.\n\n" +
+    "3. WHAT THE PAPER MUST ADDRESS: Numbered list. " +
+    "What would a paper on this topic need to establish before it could make " +
+    "an original argument? One point per line. Be specific.\n\n" +
+    "4. READING ORDER: In what order should these papers be read? " +
+    "One sentence per paper explaining why that order makes sense." +
+    strline;
+}
+
+/* ============================================================
+   TOOLBAR EVENTS
+   ============================================================ */
+document.getElementById("themeBtn").onclick = function() {
+  var cur = document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute(
+    "data-theme", cur === "dark" ? "light" : "dark"
+  );
+  applyLang();
+};
+
+document.getElementById("fontSmBtn").onclick = function() {
+  fontSize = Math.max(12, fontSize - 2);
+  document.documentElement.style.setProperty("--fs", fontSize + "px");
+};
+document.getElementById("fontLgBtn").onclick = function() {
+  fontSize = Math.min(22, fontSize + 2);
+  document.documentElement.style.setProperty("--fs", fontSize + "px");
+};
+
+document.getElementById("langBtn").onclick = function() {
+  lang = lang === "en" ? "es" : "en";
+  applyLang();
+  saveSession();
+};
+
+document.getElementById("printBtn").onclick = function() {
+  window.print();
+};
+
+/* ============================================================
+   STEP 1: GENERATE PROMPT
+   Shows level selector. Prompt shown only after level chosen.
+   ============================================================ */
+document.getElementById("genbtn").onclick = function() {
+  var v = document.getElementById("tin").value.trim();
+  if (!v) return;
+  topic = v;
+  document.getElementById("level-select").style.display = "block";
+  showBanners(v);
+  setProgress(1);
+  saveSession();
+  setTimeout(function() {
+    document.getElementById("level-select").scrollIntoView(
+      { behavior: "smooth", block: "nearest" }
+    );
+  }, 80);
+};
+
+document.getElementById("tin").addEventListener("keydown", function(e) {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+    document.getElementById("genbtn").click();
+  }
+});
+
+/* ============================================================
+   STEP 1: COPY PROMPT 1
+   ============================================================ */
+document.getElementById("copy1btn").onclick = function() {
+  if (!topic || !level) return;
+  var prompt = level === 1 ? p1L1(topic) : p1L2(topic);
+  copyText(prompt, this, tx("copied"), tx("copyPrompt"));
+};
+
+/* ============================================================
+   STEP 1: CLEAR / START OVER
+   ============================================================ */
+document.getElementById("clearbtn").onclick = function() {
+  if (!confirm(tx("confirmClear"))) return;
+
+  topic = ""; fieldTerms = ""; searchStr = "";
+  dbName = ""; dbReason = ""; dbAlts = [];
+  subjectHead = ""; orientSent = ""; level = 0;
+  briefReady = false;
+
+  document.getElementById("tin").value = "";
+  document.getElementById("level-select").style.display = "none";
+  document.getElementById("card-l1").classList.remove("selected");
+  document.getElementById("card-l2").classList.remove("selected");
+  document.getElementById("p1section").style.display = "none";
+  document.getElementById("copy1btn").disabled = true;
+  document.getElementById("copy2btn").disabled = true;
+  document.getElementById("return1").style.display = "none";
+  document.getElementById("paste1section").style.display = "none";
+  document.getElementById("result1").value = "";
+  document.getElementById("result2").value = "";
+  document.getElementById("result1").classList.remove("has-content");
+  document.getElementById("result2").classList.remove("has-content");
+  document.getElementById("step2section").style.display = "none";
+  document.getElementById("step3section").style.display = "none";
+  document.getElementById("gap-display").style.display = "none";
+  document.getElementById("p1box").innerHTML =
+    "<span class='ph'>" + esc(tx("phPrompt1")) + "</span>";
+
+  ["banner1", "banner2", "banner3"].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.style.display = "none";
+  });
+
+  setProgress(1);
+
+  try {
+    localStorage.removeItem("suprm_v7_topic");
+    localStorage.removeItem("suprm_v7_level");
+  } catch(e) {}
+};
+
+/* ============================================================
+   STEP 1: SAVE AND CONTINUE
+   For Level 1: builds brief directly, skips Step 2.
+   For Level 2: shows Step 2.
+   ============================================================ */
+document.getElementById("parse1btn").onclick = function() {
+  var r = document.getElementById("result1").value.trim();
+  if (!r) return;
+
+  // Extract core values (same labels for both levels)
+  fieldTerms  = extractLabeled(r, "FIELD TERMS") ||
+                extractLabeled(r, "TÉRMINOS DEL CAMPO");
+  searchStr   = extractLabeled(r, "SEARCH STRING") ||
+                extractLabeled(r, "CADENA DE BÚSQUEDA") ||
+                extractSearchString(r);
+  subjectHead = extractLabeled(r, "SUBJECT HEADING") ||
+                extractLabeled(r, "ENCABEZADO DE MATERIA");
+
+  // Extract database name and reason from combined line
+  // Format: "RECOMMENDED DATABASE: Name because reason."
+  var rawDb = extractLabeled(r, "RECOMMENDED DATABASE") ||
+              extractLabeled(r, "BASE DE DATOS RECOMENDADA");
+  if (rawDb) {
+    var becauseIdx = rawDb.toLowerCase().indexOf(" because ");
+    var porqueIdx  = rawDb.toLowerCase().indexOf(" porque ");
+    var splitIdx   = becauseIdx !== -1 ? becauseIdx :
+                     porqueIdx  !== -1 ? porqueIdx  : -1;
+    if (splitIdx !== -1) {
+      dbName   = rawDb.substring(0, splitIdx).trim();
+      dbReason = rawDb.substring(splitIdx + (becauseIdx !== -1 ? 9 : 8)).trim();
+    } else {
+      dbName   = rawDb;
+      dbReason = "";
+    }
+  }
+
+  // Extract alternatives based on level
+  if (level === 1) {
+    dbAlts = extractAltsL1(r);
+    orientSent = extractLabeled(r, "ORIENTING SENTENCE") ||
+                 extractLabeled(r, "ORACIÓN ORIENTADORA");
+  } else {
+    dbAlts = extractAltsL2(r);
+    orientSent = "";
+  }
+
+  // Update gap display
+  showGap(topic, fieldTerms);
+
+  // Update record (Step 2 uses this)
+  setField("rec-terms",   searchStr);
+  setField("rec-db",      dbName);
+  setField("rec-heading", subjectHead);
+
+  // Populate brief fields
+  setField("b-db",      dbName);
+  setField("b-heading", subjectHead);
+  setField("b-terms",   searchStr);
+
+// Database reason
+// Database reason
+  var reasonEl2 = document.getElementById("b-db-reason");
+  if (reasonEl2) {
+    var reasonText = dbReason || "";
+    var dbLowerR = dbName.toLowerCase();
+    if (dbLowerR.indexOf("jstor") !== -1) {
+      reasonText += (reasonText.length > 0 ? " " : "") +
+        "Note: most JSTOR journals embargo the last 3 to 5 years. For recent scholarship, supplement with your subject database or PubMed Central.";
+    }
+    if (reasonText.length > 3) {
+      reasonEl2.textContent = reasonText;
+      reasonEl2.style.display = "block";
+    } else {
+      reasonEl2.style.display = "none";
+    }
+  } // Render database alternatives
+  renderAlts(dbAlts);
+
+// Swap vocabulary note based on recommended database
+  var vocabNote = document.getElementById("action-vocab-note");
+  if (vocabNote) {
+    var dbLower = dbName.toLowerCase();
+    var isPubMed = dbLower.indexOf("pubmed") !== -1;
+    var isJSTOR  = dbLower.indexOf("jstor")  !== -1;
+    if (isPubMed) {
+      vocabNote.innerHTML = '<span class="action-label">PubMed uses MeSH terms.</span> Before searching, look up your subject heading at <a href="https://www.ncbi.nlm.nih.gov/mesh" target="_blank">ncbi.nlm.nih.gov/mesh</a> to find the official MeSH term. Use that term in PubMed\'s search field for precise results.';
+} else if (isJSTOR) {
+      vocabNote.innerHTML = '<span class="action-label">JSTOR search tip.</span> Browse by subject category (Anthropology, Food Studies, Latin American Studies) in addition to keyword searching. JSTOR\'s subject browse often surfaces relevant journals you would not find by keyword alone.';
+    } else {      vocabNote.innerHTML = '<span class="action-label">EBSCO databases</span> (PsycINFO, CINAHL, Environment Complete, Academic Search Ultimate): look up your subject heading in the Thesaurus first.';
+    }
+  }
+  if (level === 1) {
+    // Populate orienting sentence
+    if (orientSent && orientSent.length > 3) {
+      setField("b-orient-sentence", orientSent);
+      document.getElementById("l1-orient-section").style.display = "block";
+    }
+
+    // Show Level 1 brief sections, hide Level 2
+    document.getElementById("l1-orient-section").style.display =
+      (orientSent && orientSent.length > 3) ? "block" : "none";
+    document.getElementById("l2-loadbearing-section").style.display = "none";
+    document.getElementById("l2-debate-section").style.display = "none";
+    document.getElementById("checklist-section").style.display = "none";
+
+    // Brief intro for Level 1
+    document.getElementById("brief-intro").textContent = tx("briefIntroL1");
+
+    briefReady = true;
+
+    // Skip Step 2, go straight to Step 3
+    document.getElementById("step3section").style.display = "block";
+    setProgress(3);
+    saveSession();
+
+    var aipath1 = document.getElementById("aipath1");
+    if (aipath1) aipath1.removeAttribute("open");
+
+    setTimeout(function() {
+      document.getElementById("step3section").scrollIntoView(
+        { behavior: "smooth", block: "start" }
+      );
+    }, 300);
+
+  } else {
+    // Level 2: show Step 2
+    document.getElementById("p2box").textContent = p2(topic, searchStr);
+    document.getElementById("copy2btn").disabled = false;
+    document.getElementById("return2").style.display = "block";
+    document.getElementById("step2section").style.display = "block";
+    setProgress(2);
+    saveSession();
+
+    var aipath1L2 = document.getElementById("aipath1");
+    if (aipath1L2) aipath1L2.removeAttribute("open");
+
+    setTimeout(function() {
+      document.getElementById("step2section").scrollIntoView(
+        { behavior: "smooth", block: "start" }
+      );
+    }, 300);
+  }
+};
+
+/* ============================================================
+   STEP 2: COPY PROMPT 2
+   ============================================================ */
+document.getElementById("copy2btn").onclick = function() {
+  if (!topic) return;
+  copyText(p2(topic, searchStr), this, tx("copied"), tx("copyPrompt"));
+};
+
+/* ============================================================
+   STEP 2: SAVE AND CONTINUE TO STEP 3 (Level 2 only)
+   ============================================================ */
+document.getElementById("parse2btn").onclick = function() {
+  var r = document.getElementById("result2").value.trim();
+  if (!r) return;
+
+  // Display full response
+  document.getElementById("b-response-area").textContent = r;
+
+  // Show Level 2 brief sections
+  document.getElementById("l2-loadbearing-section").style.display = "block";
+  document.getElementById("l2-debate-section").style.display = "block";
+  document.getElementById("l1-orient-section").style.display = "none";
+
+  // Extract and render checklist
+  var items = extractChecklist(r);
+  if (items.length > 0) {
+    var ul = document.getElementById("checklist-items");
+    ul.innerHTML = "";
+    items.forEach(function(item) {
+      var li = document.createElement("li");
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      li.appendChild(cb);
+      li.appendChild(document.createTextNode(item));
+      ul.appendChild(li);
+    });
+    document.getElementById("checklist-section").style.display = "block";
+  }
+
+  // Refined search string if Claude improved it
+  var refined = extractLabeled(r, "SEARCH STRING") ||
+                extractLabeled(r, "CADENA DE BÚSQUEDA");
+  var isPlaceholder = !refined ||
+    refined.length < 6 ||
+    /confirm|refine|aquí|here|\[/i.test(refined) ||
+    refined.toUpperCase() === refined ||
+    (!/\bAND\b|\bOR\b/i.test(refined) && refined.split(" ").length < 4);
+  if (!isPlaceholder) {
+    searchStr = refined;
+    setField("b-terms", searchStr);
+  }
+
+// Extract load-bearing text
+  var lb = extractLabeled(r, "LOAD-BEARING TEXT") ||
+           extractLabeled(r, "TEXTO ESTRUCTURAL") ||
+           extractLoadBearing(r);
+  if (lb && lb.length > 2) {
+    setField("b-loadbearing", lb);
+  }
+  // Brief intro for Level 2
+  document.getElementById("brief-intro").textContent = tx("briefIntroL2");
+
+  briefReady = true;
+
+  document.getElementById("step3section").style.display = "block";
+  setProgress(3);
+
+  setTimeout(function() {
+    document.getElementById("step3section").scrollIntoView(
+      { behavior: "smooth", block: "start" }
+    );
+  }, 300);
+};
+
+/* ============================================================
+   TEXTAREA: green border when content present
+   ============================================================ */
+["result1", "result2"].forEach(function(id) {
+  document.getElementById(id).addEventListener("input", function() {
+    this.classList.toggle("has-content", this.value.trim().length > 10);
+  });
+});
+
+/* ============================================================
+   BRIEF: COPY TO CLIPBOARD
+   ============================================================ */
+document.getElementById("copyBriefBtn").onclick = function() {
+  var out = "SEARCHUPRM RESEARCH BRIEF\n\n";
+
+  out += "YOUR TOPIC\n";
+  out += "What you typed: " +
+    (document.getElementById("b-originalwords").textContent || "") + "\n";
+  out += "What the field calls it: " +
+    (document.getElementById("b-fieldterms").textContent || "") + "\n\n";
+
+  out += "HOW TO SEARCH\n";
+  out += "Database: " +
+    (document.getElementById("b-db").textContent || "") + "\n";
+var reasonEl = document.getElementById("b-db-reason");
+  if (reasonEl && reasonEl.style.display !== "none") {
+    out += "Why this database: " + (reasonEl.textContent || "") + "\n";
+  }
+  out += "Subject heading: " +
+    (document.getElementById("b-heading").textContent || "") + "\n";
+  out += "Search string: " +
+    (document.getElementById("b-terms").textContent || "") + "\n";
+
+  // Alternatives
+  var altItems = document.querySelectorAll("#db-alts-items .db-alt-item");
+  if (altItems.length > 0) {
+    out += "\nALSO CONSIDER\n";
+    altItems.forEach(function(item) {
+      var name = item.querySelector("strong");
+      var note = item.querySelector(".db-alt-why");
+      out += (name ? name.textContent : "") +
+             (note ? ": " + note.textContent : "") + "\n";
+    });
+  }
+  out += "\n";
+
+  // Level 1: orienting sentence
+  var orientSection = document.getElementById("l1-orient-section");
+  if (orientSection && orientSection.style.display !== "none") {
+    out += "BEFORE YOU OPEN THE DATABASE\n" +
+      (document.getElementById("b-orient-sentence").textContent || "") + "\n\n";
+  }
+
+  // Level 2: load-bearing and debate
+  var lbSection = document.getElementById("l2-loadbearing-section");
+  if (lbSection && lbSection.style.display !== "none") {
+    out += "LOAD-BEARING TEXT\n" +
+      (document.getElementById("b-loadbearing").textContent || "") + "\n\n";
+    out += "LITERATURE MAP AND CURRENT DEBATE\n" +
+      (document.getElementById("b-response-area").textContent || "") + "\n";
+    var checkItems = document.querySelectorAll("#checklist-items li");
+    if (checkItems.length > 0) {
+      out += "\nWHAT YOUR PAPER MUST ADDRESS\n";
+      checkItems.forEach(function(li, i) {
+        out += (i + 1) + ". " + li.textContent.trim() + "\n";
+      });
+    }
+    out += "\n";
+  }
+
+  out += "ACCESS RECORD\n";
+  out += "For each source: note database or source, date accessed.\n";
+
+  copyText(out, this, tx("briefCopied"), tx("copyBrief"));
+};
+
+/* ============================================================
+   BRIEF: SAVE / PRINT
+   ============================================================ */
+document.getElementById("printBriefBtn").onclick = function() {
+  if (!briefReady) {
+    alert(tx("printWarn"));
+    return;
+  }
+  window.print();
+};
+
+/* ============================================================
+   INIT
+   ============================================================ */
+loadSession();
+applyLang();
+</script>
+</body>
+</html>
