@@ -1018,14 +1018,14 @@ details.coll .cb a { color: var(--link); }
   <p class="lang-note" id="lang-note-en">This tool is available in Spanish. Switch at any time using the button above.</p>
   <p class="lang-note" id="lang-note-es" style="display:none">Esta herramienta est&aacute; disponible en ingl&eacute;s. Cambia el idioma en cualquier momento con el bot&oacute;n de arriba.</p>
 
-  <!-- ENTRY PATH SELECTOR -->
+<!-- ENTRY PATH SELECTOR -->
   <div class="entry-paths">
     <div class="entry-card selected" id="card-steps" onclick="selectPath('steps')">
-      <div class="entry-card-title" id="ep-steps-title">I have a topic and need help searching</div>
-      <div class="entry-card-desc" id="ep-steps-desc">Generate a prompt, take it to Claude, come back with the response. SearchUPRM builds your research brief.</div>
+      <div class="entry-card-title" id="ep-steps-title">I need help developing my research strategy</div>
+      <div class="entry-card-desc" id="ep-steps-desc">Type your topic, take a generated prompt to an AI tool, come back with the response. SearchUPRM builds your research brief.</div>
     </div>
     <div class="entry-card" id="card-skip" onclick="selectPath('skip')">
-      <div class="entry-card-title" id="ep-skip-title">I have search terms and need a database</div>
+      <div class="entry-card-title" id="ep-skip-title">I know what I am looking for and need the right database</div>
       <div class="entry-card-desc" id="ep-skip-desc">Go directly to UPRM databases with guidance on how to choose and use them.</div>
     </div>
   </div>
@@ -1192,20 +1192,6 @@ details.coll .cb a { color: var(--link); }
           </div>
         </details>
 
-        <details class="coll" style="margin-top:.6rem">
-          <summary>Find your search terms without AI <span class="arr">&#9658;</span></summary>
-          <div class="cb">
-            <p>This is the traditional path. It teaches the same lesson: the vocabulary the database uses is not the vocabulary you started with.</p>
-            <ol>
-              <li>Go to <a href="https://libguides.uprm.edu/az/databases" target="_blank">libguides.uprm.edu/az/databases</a>. Log in with your university email. Open the All Subjects filter and choose the discipline closest to your topic.</li>
-              <li>Apply Full Text and Peer Reviewed filters. Type your topic as a simple keyword search. You are looking for one article that seems relevant.</li>
-              <li>Open that article's record. Look at the Subject Terms or Descriptors listed. Those are the controlled vocabulary terms the database uses for your topic. Write them down.</li>
-              <li>Search again using those subject terms. Your results will be more focused and more relevant.</li>
-            </ol>
-            <p style="margin-top:.5rem">The subject terms you find in step 3 are the same terms the AI path extracts from Claude. The process is identical. The AI path is faster. This path makes every step visible.</p>
-          </div>
-        </details>
-
       </div>
     </div>
 
@@ -1304,8 +1290,9 @@ details.coll .cb a { color: var(--link); }
       </div>
 
       <div style="margin-top:.75rem">
-<label class="lbl" for="result2">Paste Claude's literature map response here</label>
-        <textarea id="result2" class="step2-paste" style="min-height:130px" placeholder="Paste everything Claude returned. Do not edit it."></textarea>        <div class="btn-row" style="margin-top:.6rem">
+        <label class="lbl" for="result2">Paste Claude's literature map response here</label>
+        <textarea id="result2" class="step2-paste" style="min-height:130px" placeholder="Paste everything Claude returned. Do not edit it."></textarea>
+        <div class="btn-row" style="margin-top:.6rem">
           <button class="btn btn-p" id="parse2btn">Save and continue to Step 3</button>
         </div>
       </div>
@@ -1333,8 +1320,10 @@ details.coll .cb a { color: var(--link); }
           <span id="brief-intro">This was built from your topic and what you found in Steps 1 and 2. Read it before you open any database. Save or print it before you close this page.</span>
         </div>
 
-<p class="brief-task-note" id="brief-task-note">This brief is built for your current task. Run SearchUPRM again when your needs change.</p>
-          <p class="brief-task-note" id="brief-db-note">The recommended database is Claude's best judgment for your topic, not the only valid choice. If your results are thin, try the alternatives listed below.</p>
+        <p class="brief-task-note" id="brief-task-note">This brief is built for your current task. Run SearchUPRM again when your needs change.</p>
+        <p class="brief-task-note" id="brief-db-note">The recommended database is Claude's best judgment for your topic, not the only valid choice. If your results are thin, try the alternatives listed below.</p>
+        <p class="brief-task-note" id="brief-l2-note" style="display:none">Writing a paper and need more than one source? Run SearchUPRM again and choose Level 2. It maps the literature, names the load-bearing papers, and tells you what your argument must address.</p>
+
         <!-- Gap: student words vs field terms -->
         <div class="brief-section">
           <div class="brief-section-title" id="bs-vocab-title">Your topic</div>
@@ -1346,10 +1335,11 @@ details.coll .cb a { color: var(--link); }
         <!-- How to search -->
         <div class="brief-section">
           <div class="brief-section-title" id="bs-search-title">How to search</div>
-<div class="db-recommended-row" id="b-db-recommended-row">
+          <div class="db-recommended-row" id="b-db-recommended-row">
             <span class="db-rec-name" id="b-db">--</span>
             <span class="db-rec-reason" id="b-db-reason" style="display:none"></span>
-          </div>          <p><strong id="bs-head-label">Subject heading:</strong> <span id="b-heading">--</span></p>
+          </div>
+          <p><strong id="bs-head-label">Subject heading:</strong> <span id="b-heading">--</span></p>
           <p><strong id="bs-string-label">Search string:</strong> <span id="b-terms">--</span></p>
 
           <!-- Database alternatives block -->
@@ -1365,6 +1355,7 @@ details.coll .cb a { color: var(--link); }
             <div class="action-item"><span class="action-label">ProQuest databases</span> (Political Science, Sociology, Criminal Justice, Social Science, Public Health): use Advanced Search, search the Subject field directly.</div>
             <div class="action-item"><span class="action-label">Access error?</span> Email library@uprm.edu with the database name and the error message.</div>
           </div>
+        </div> <!-- ADDED: closes "How to search" brief-section -->
 
         <!-- Orienting sentence (Level 1 only) -->
         <div class="brief-section" id="l1-orient-section" style="display:none">
@@ -1438,12 +1429,8 @@ details.coll .cb a { color: var(--link); }
         <a class="btn" href="https://www.semanticscholar.org" target="_blank">Semantic Scholar <span class="ai-tag">AI</span></a>
         <a class="btn" href="https://www.researchrabbit.ai" target="_blank">Research Rabbit <span class="ai-tag">AI</span></a>
       </div>
-    <a class="btn" href="https://www.researchrabbit.ai" target="_blank">Research Rabbit <span class="ai-tag">AI</span></a>
-      </div>
     </div>
-  </div><!-- end steps-path -->
-
-  <!-- ============================================================
+  </div><!-- end steps-path -->  <!-- ============================================================
        SKIP PATH
        ============================================================ -->
   <div id="skip-path" style="display:none">
@@ -1723,8 +1710,7 @@ var EN = {
   step2orient:     "Step 1 is complete. Step 2 maps the literature: which papers the conversation is organized around, where the live debate is, and what your paper must address before it can argue anything original.",
   readyHeading:    "You are ready to search.",
   briefTitle:      "Your research brief",
-  briefIntroL1:    "Built from your topic and one AI session. Use this to open your database. Run SearchUPRM again at Level 2 when you are writing a paper and need the full literature map.",
-  briefIntroL2:    "Built from your topic and what you found in Steps 1 and 2. Read it before you open any database. Save or print it before you close this page.",
+briefIntroL1:    "Built from your topic and one AI session. Use this to open your database.",  briefIntroL2:    "Built from your topic and what you found in Steps 1 and 2. Read it before you open any database. Save or print it before you close this page.",
 briefTaskNote:   "This brief is built for your current task. Run SearchUPRM again when your needs change.",
   briefDbNote:     "The recommended database is Claude's best judgment for your topic, not the only valid choice. If your results are thin, try the alternatives listed below.",  printWarn:       "Complete the steps first, then save or print your brief.",
   levelSelectLabel:"What do you need right now?",
@@ -1785,20 +1771,19 @@ var ES = {
   fieldCallsIt:    "El campo lo llama",
   darkMode:        "Modo oscuro",
   lightMode:       "Modo claro",
-  epStepsTitle:    "Tengo un tema y necesito ayuda para buscar",
-  epStepsDesc:     "Genera un prompt, llévalo a Claude, regresa con la respuesta. SearchUPRM construye tu resumen.",
-  epSkipTitle:     "Tengo términos de búsqueda y necesito una base de datos",
-  epSkipDesc:      "Ve directamente a las bases de datos de UPRM con orientación sobre cómo elegirlas.",
-  confirmClear:    "¿Empezar de nuevo? Se perderá todo el progreso.",
+epStepsTitle:    "Necesito ayuda para desarrollar mi estrategia de investigación",
+  epStepsDesc:     "Escribe tu tema, lleva el prompt generado a una herramienta de IA, regresa con la respuesta. SearchUPRM construye tu resumen.",
+  epSkipTitle:     "Sé lo que busco y necesito la base de datos correcta",
+  epSkipDesc:      "Ve directamente a las bases de datos de UPRM con orientación sobre cómo elegirlas.",  confirmClear:    "¿Empezar de nuevo? Se perderá todo el progreso.",
   phPrompt1:       "Selecciona tu nivel arriba primero.",
   step2orient:     "El Paso 1 está completo. El Paso 2 mapea la literatura: qué artículos organizan la conversación, dónde está el debate activo, y qué debe abordar tu artículo antes de poder argumentar algo original.",
   readyHeading:    "Estás listo para buscar.",
   briefTitle:      "Tu resumen de investigación",
   briefIntroL1:    "Construido a partir de tu tema y una sesión de IA. Úsalo para abrir tu base de datos. Ejecuta SearchUPRM de nuevo en el Nivel 2 cuando estés escribiendo un artículo y necesites el mapa completo de la literatura.",
   briefIntroL2:    "Construido a partir de tu tema y lo que encontraste en los Pasos 1 y 2. Léelo antes de abrir cualquier base de datos. Guárdalo o imprímelo antes de cerrar esta página.",
-  briefTaskNote:   "Este resumen está construido para tu tarea actual. Ejecuta SearchUPRM de nuevo cuando tus necesidades cambien.",
+briefTaskNote:   "Este resumen está construido para tu tarea actual. Ejecuta SearchUPRM de nuevo cuando tus necesidades cambien.",
   briefDbNote:     "La base de datos recomendada es el mejor criterio de Claude para tu tema, no la única opción válida. Si los resultados son escasos, prueba las alternativas que se indican abajo.",
-  printWarn:       "Completa los pasos primero, luego guarda o imprime tu resumen.",
+  briefL2Note:     "¿Escribiendo un artículo y necesitas más de una fuente? Ejecuta SearchUPRM de nuevo y elige el Nivel 2. Mapea la literatura, nombra los artículos fundamentales, y te dice qué debe abordar tu argumento.",  printWarn:       "Completa los pasos primero, luego guarda o imprime tu resumen.",
   levelSelectLabel:"¿Qué necesitas ahora mismo?",
   lc1Title:        "Necesito una fuente para una tarea",
   lc1Desc:         "Obtén la base de datos correcta, una cadena de búsqueda y una oración para orientarte. Un prompt, una sesión de Claude.",
@@ -1859,7 +1844,13 @@ function setField(id, val) {
   var el = document.getElementById(id);
   if (!el) return;
   if (val && val.trim().length > 2) {
-    el.textContent = val.trim();
+    var clean = val.trim()
+      .replace(/\*\*(.+?)\*\*/g, "$1")
+      .replace(/\*(.+?)\*/g, "$1")
+      .replace(/_{1,2}(.+?)_{1,2}/g, "$1")
+      .replace(/`([^`]+)`/g, "$1")
+      .trim();
+    el.textContent = clean;
   } else {
     el.innerHTML = "<span class='empty-val'>" + tx("notExtracted") + "</span>";
   }
@@ -2060,9 +2051,9 @@ function applyLang() {
     "bs-access-title":   T.bsAccessTitle,
     "bs-access-body":    T.bsAccessBody,
     "db-alts-label":     T.dbAltsLabel,
-    "brief-task-note":   T.briefTaskNote,
+"brief-task-note":   T.briefTaskNote,
     "brief-db-note":     T.briefDbNote,
-    "prompt1-lbl":       T.prompt1Lbl,
+    "brief-l2-note":     T.briefL2Note,    "prompt1-lbl":       T.prompt1Lbl,
     "prompt2-lbl":       T.prompt2Lbl,
     "paste1-lbl":        T.paste1Lbl,
     "return1-head":      T.return1Head,
@@ -2812,7 +2803,7 @@ document.getElementById("parse1btn").onclick = function() {
     // Brief intro for Level 1
     document.getElementById("brief-intro").textContent = tx("briefIntroL1");
 
-    briefReady = true;
+    document.getElementById("brief-l2-note").style.display = "block";
 
     // Skip Step 2, go straight to Step 3
     document.getElementById("step3section").style.display = "block";
@@ -2863,10 +2854,24 @@ document.getElementById("parse2btn").onclick = function() {
   var r = document.getElementById("result2").value.trim();
   if (!r) return;
 
-  // Display full response
-  document.getElementById("b-response-area").textContent = r;
+// Display full response, strip markdown symbols
+// Trim preamble: start display from CURRENT DEBATE section if present
+  var displayStart = r.search(/2[\.\)]\s*(CURRENT DEBATE|DEBATE ACTUAL)/i);
+  var rDisplay = displayStart !== -1 ? r.substring(displayStart) : r;
 
-  // Show Level 2 brief sections
+var cleaned = rDisplay
+    .replace(/^#{1,6}\s*/gm, "")
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/\*(.+?)\*/g, "$1")
+    .replace(/\*+/g, "")
+    .replace(/^>\s*/gm, "")
+    .replace(/^[-*]\s+/gm, "")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/_{1,2}(.+?)_{1,2}/g, "$1")
+    .replace(/---+/g, "")
+.replace(/^[0-9]+[\.\)]\s*(CURRENT DEBATE|LOAD-BEARING|READING ORDER|WHAT THE PAPER|DEBATE ACTUAL|TEXTO ESTRUCTURAL|ORDEN DE LECTURA|LO QUE EL ARTÍCULO)/gim, "$1")    .replace(/\n{3,}/g, "\n\n")
+    .trim();document.getElementById("b-response-area").textContent = cleaned;  // Show Level 2 brief sections
   document.getElementById("l2-loadbearing-section").style.display = "block";
   document.getElementById("l2-debate-section").style.display = "block";
   document.getElementById("l1-orient-section").style.display = "none";
@@ -2877,11 +2882,17 @@ document.getElementById("parse2btn").onclick = function() {
     var ul = document.getElementById("checklist-items");
     ul.innerHTML = "";
     items.forEach(function(item) {
+      var cleanItem = item
+        .replace(/\*\*(.+?)\*\*/g, "$1")
+        .replace(/\*(.+?)\*/g, "$1")
+        .replace(/_{1,2}(.+?)_{1,2}/g, "$1")
+        .replace(/`([^`]+)`/g, "$1")
+        .trim();
       var li = document.createElement("li");
       var cb = document.createElement("input");
       cb.type = "checkbox";
       li.appendChild(cb);
-      li.appendChild(document.createTextNode(item));
+      li.appendChild(document.createTextNode(cleanItem));
       ul.appendChild(li);
     });
     document.getElementById("checklist-section").style.display = "block";
